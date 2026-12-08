@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="title description">
+<title id="title">dsh-followups</title>
+<desc id="description">根据对话给出建议，点击即可填入输入框。</desc>
+<g font-family="system-ui,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0.5" y="0.5" width="1039" height="339" rx="16" fill="#171A20" stroke="#323640"/>
+<defs><clipPath id="frame"><rect x="1" y="1" width="1038" height="338" rx="15"/></clipPath></defs>
+<g clip-path="url(#frame)" fill="none" stroke="#303742">
+<circle cx="1043" cy="340" r="46"/>
+<circle cx="1043" cy="340" r="74"/>
+<circle cx="1043" cy="340" r="102"/>
+<circle cx="1043" cy="340" r="130"/>
+<circle cx="1043" cy="340" r="158"/>
+<circle cx="1043" cy="340" r="186"/>
+<circle cx="1043" cy="340" r="214"/>
+<circle cx="1043" cy="340" r="242"/>
+</g>
+<rect x="56" y="51" width="8" height="8" rx="1" fill="#86B6FF" stroke="none"/>
+<text x="77" y="59" font-size="11" font-weight="700" text-anchor="start" fill="#ACBCD3">DEEPSEEK HARNESS</text>
+<rect x="56" y="84" width="51" height="51" rx="11" fill="#202734" stroke="#323640"/>
+<path d="M68 109h25m-9-8 9 8-9 8m-14-24v9m-5-5h10" fill="none" stroke="#86B6FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="122" font-size="40" font-weight="750" text-anchor="start" fill="#F3F5FC">dsh-followups</text>
+<text x="56" y="168" font-size="23" font-weight="650" text-anchor="start" fill="#D8E4FA">每条回复，都有</text>
+<text x="56" y="199" font-size="23" font-weight="650" text-anchor="start" fill="#D8E4FA">可以接着问的下一步。</text>
+<text x="57" y="224" font-size="11" font-weight="400" text-anchor="start" fill="#ACBCD3">根据对话给出建议，点击即可填入输入框。</text>
+<path d="M56 244L487 244" stroke="#323640"/>
+<text x="56" y="279" font-size="21" font-weight="750" text-anchor="start" fill="#F3F5FC">3–5</text>
+<text x="56" y="299" font-size="10" font-weight="550" text-anchor="start" fill="#ACBCD3">条后续建议</text>
+<path d="M188 257L188 303" stroke="#323640"/>
+<text x="207" y="279" font-size="21" font-weight="750" text-anchor="start" fill="#F3F5FC">8</text>
+<text x="207" y="299" font-size="10" font-weight="550" text-anchor="start" fill="#ACBCD3">种语言</text>
+<path d="M339 257L339 303" stroke="#323640"/>
+<text x="358" y="279" font-size="21" font-weight="750" text-anchor="start" fill="#F3F5FC">Shift</text>
+<text x="358" y="299" font-size="10" font-weight="550" text-anchor="start" fill="#ACBCD3">追加到草稿</text>
+<g transform="translate(530 34)">
+<rect x="0" y="0" width="457" height="272" rx="12" fill="#202734" stroke="#39485E"/>
+<rect x="14" y="14" width="6" height="6" rx="2" fill="#86B6FF" stroke="none"/>
+<text x="27" y="21" font-size="9" font-weight="700" text-anchor="start" fill="#ACBCD3">已完成的回复</text>
+<text x="15" y="43" font-size="10" font-weight="550" text-anchor="start" fill="#D8E4FA">方案已整理完成，可以先验证关键步骤。</text>
+<path d="M14 55L443 55" stroke="#39485E"/>
+<g><title>复制 · 赞 · 踩 · 分享 · 用量 · 10:24</title><g fill="none" stroke="#ACBCD3" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 2h7v8H6zM3 5H2v8h8v-1" transform="translate(17 62)"/>
+<path d="M5 6l3-4c1 0 2 1 1 4h4l-1 6H5zM2 6h3v6H2z" transform="translate(67 62)"/>
+<path d="M5 8l3 4c1 0 2-1 1-4h4l-1-6H5zM2 2h3v6H2z" transform="translate(117 62)"/>
+<path d="M7 9V2m-3 3 3-3 3 3M3 8H2v5h10V8h-1" transform="translate(167 62)"/>
+<path d="M3 12V8m4 4V4m4 8V2" transform="translate(217 62)"/>
+</g>
+<text x="406" y="72" font-size="8" font-weight="400" text-anchor="start" fill="#ACBCD3">10:24</text>
+</g>
+<text x="15" y="94" font-size="10" font-weight="650" text-anchor="start" fill="#D8E4FA">后续建议</text>
+<text x="441" y="94" font-size="12" font-weight="400" text-anchor="end" fill="#ACBCD3">↻  ×</text>
+<rect x="14" y="102" width="403" height="21" rx="6" fill="#2B4162" stroke="#86B6FF"/>
+<text x="24" y="116" font-size="14" font-weight="700" text-anchor="start" fill="#86B6FF">›</text>
+<text x="38" y="116" font-size="9" font-weight="550" text-anchor="start" fill="#D8E4FA">如何验证这个方案？</text>
+<rect x="14" y="128" width="403" height="21" rx="6" fill="#252F40" stroke="#39485E"/>
+<text x="24" y="142" font-size="14" font-weight="700" text-anchor="start" fill="#86B6FF">›</text>
+<text x="38" y="142" font-size="9" font-weight="550" text-anchor="start" fill="#D8E4FA">请给出具体示例</text>
+<rect x="14" y="154" width="403" height="21" rx="6" fill="#252F40" stroke="#39485E"/>
+<text x="24" y="168" font-size="14" font-weight="700" text-anchor="start" fill="#86B6FF">›</text>
+<text x="38" y="168" font-size="9" font-weight="550" text-anchor="start" fill="#D8E4FA">下一步该怎么做？</text>
+<rect x="14" y="190" width="429" height="68" rx="9" fill="#252F40" stroke="#39485E"/>
+<text x="26" y="204" font-size="8" font-weight="700" text-anchor="start" fill="#ACBCD3">输入框草稿</text>
+<text x="26" y="222" font-size="10" font-weight="550" text-anchor="start" fill="#D8E4FA">如何验证这个方案？</text>
+<text x="26" y="242" font-size="8" font-weight="400" text-anchor="start" fill="#ACBCD3">点击填入 · 由你发送</text>
+<rect x="411" y="225" width="21" height="21" rx="6" fill="#2B4162" stroke="#39485E"/>
+<text x="421.5" y="239" font-size="11" font-weight="700" text-anchor="middle" fill="#8194B0">↑</text>
+<path d="M417 113H430Q434 113 434 119V199Q434 205 428 205H409" fill="none" stroke="#86B6FF" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M414 201L409 205L414 209" fill="none" stroke="#86B6FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

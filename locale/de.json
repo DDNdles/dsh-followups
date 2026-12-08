@@ -1,0 +1,64 @@
+{
+  "bar": {
+    "title": "Anschlussfragen",
+    "ariaLabel": "Vorgeschlagene Anschlussfragen zu dieser Antwort",
+    "refresh": "Anschlussfragen neu erstellen",
+    "dismiss": "Anschlussfragen für diese Antwort ausblenden",
+    "loading": "Anschlussfragen werden erstellt …",
+    "insertedHint": "In den Entwurf übernommen",
+    "error": "Die Vorschläge konnten nicht geladen werden. Versuche, sie neu zu erstellen."
+  },
+  "command": {
+    "label": "Anschlussfragen",
+    "description": "Status anzeigen, Anschlussfragen neu erstellen oder Einstellungen ändern"
+  },
+  "settings": {
+    "nav": "Anschlussfragen",
+    "description": "Zeigt unter abgeschlossenen Antworten Vorschläge zum Weiterfragen an.",
+    "loading": "Einstellungen werden geladen …",
+    "loadError": "Die Einstellungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "saved": "Einstellungen gespeichert",
+    "saveError": "Die Einstellungen konnten nicht gespeichert werden.",
+    "enabled": { "title": "Anschlussfragen aktivieren", "description": "Zeigt Vorschläge an, die du in deinen Entwurf übernehmen kannst." },
+    "mode": {
+      "title": "Erstellungsmodus",
+      "description": "Wähle, wie Anschlussfragen erstellt werden.",
+      "llm": { "label": "Modell", "description": "Verwendet ein Modell und weicht bei Bedarf auf lokale Vorschläge aus." },
+      "heuristic": { "label": "Lokal", "description": "Erstellt Vorschläge lokal, ohne ein Modell aufzurufen." },
+      "off": { "label": "Aus", "description": "Erstellt und zeigt keine Anschlussfragen." }
+    },
+    "count": { "title": "Anzahl der Vorschläge", "description": "Lege fest, wie viele Vorschläge pro Antwort erscheinen." },
+    "scope": {
+      "title": "Anzeige", "description": "Wähle, unter welchen Antworten Vorschläge erscheinen.",
+      "latest-only": "Letzte Antwort", "all-turns": "Alle Antworten"
+    },
+    "click": {
+      "title": "Beim Klick auf einen Vorschlag", "description": "Halte die Umschalttaste gedrückt, um den Vorschlag an den Entwurf anzuhängen.",
+      "replace": "Entwurf ersetzen", "append": "Anhängen"
+    },
+    "language": {
+      "title": "Sprache der Vorschläge", "description": "Verwende die Sprache des Gesprächs oder der App.",
+      "auto": "Gespräch", "ui": "App-Sprache"
+    },
+    "overrides": {
+      "title": "Eigenes Modell",
+      "description": "Wenn Anbieter und Modell leer bleiben, gilt die Einstellung der aktuellen Sitzung.",
+      "customProvider": { "title": "Anbieter", "placeholder": "Anbieter der aktuellen Sitzung verwenden" },
+      "customModel": { "title": "Modell", "placeholder": "Modell der aktuellen Sitzung verwenden" },
+      "customGuidance": { "title": "Eigene Anweisung", "placeholder": "Zum Beispiel einen konkreten nächsten Schritt vorschlagen" },
+      "save": "Modelleinstellungen speichern"
+    },
+    "cache": {
+      "title": "Vorschlags-Cache", "description": "Entfernt gespeicherte Vorschläge aus dem Cache.",
+      "count": "{count}/{limit} im Cache", "clear": "Cache leeren", "clearing": "Wird geleert …",
+      "cleared": "Cache geleert", "error": "Der Cache konnte nicht geleert werden."
+    },
+    "preview": {
+      "title": "Vorschau", "description": "Teste Vorschläge mit einer Beispielantwort. Ein Klick übernimmt den Vorschlag in den Vorschauentwurf.",
+      "reply": "Beispielantwort des Assistenten", "placeholder": "Beispielantwort eingeben oder einfügen …",
+      "generate": "Vorschau erstellen", "loading": "Vorschau wird erstellt …",
+      "draft": "Vorschauentwurf", "error": "Die Vorschau konnte nicht erstellt werden."
+    }
+  }
+}

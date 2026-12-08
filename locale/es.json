@@ -1,0 +1,64 @@
+{
+  "bar": {
+    "title": "Sugerencias para continuar",
+    "ariaLabel": "Sugerencias para continuar después de esta respuesta",
+    "refresh": "Generar nuevas sugerencias",
+    "dismiss": "Ocultar las sugerencias de esta respuesta",
+    "loading": "Generando sugerencias…",
+    "insertedHint": "Añadida al borrador",
+    "error": "No se pudieron cargar las sugerencias. Intenta generarlas de nuevo."
+  },
+  "command": {
+    "label": "Sugerencias para continuar",
+    "description": "Consulta el estado, genera nuevas sugerencias o cambia su configuración"
+  },
+  "settings": {
+    "nav": "Sugerencias para continuar",
+    "description": "Muestra ideas para continuar la conversación debajo de las respuestas terminadas.",
+    "loading": "Cargando la configuración…",
+    "loadError": "No se pudo cargar la configuración.",
+    "retry": "Reintentar",
+    "saved": "Configuración guardada",
+    "saveError": "No se pudo guardar la configuración.",
+    "enabled": { "title": "Activar las sugerencias", "description": "Muestra ideas que puedes añadir a tu borrador." },
+    "mode": {
+      "title": "Modo de generación",
+      "description": "Elige cómo se generan las sugerencias.",
+      "llm": { "label": "Modelo", "description": "Usa un modelo y recurre a sugerencias locales si hace falta." },
+      "heuristic": { "label": "Local", "description": "Genera sugerencias de forma local sin consultar un modelo." },
+      "off": { "label": "Desactivado", "description": "Deja de generar y mostrar sugerencias." }
+    },
+    "count": { "title": "Número de sugerencias", "description": "Elige cuántas sugerencias se muestran por respuesta." },
+    "scope": {
+      "title": "Dónde se muestran", "description": "Elige en qué respuestas quieres ver sugerencias.",
+      "latest-only": "Última respuesta", "all-turns": "Todas las respuestas"
+    },
+    "click": {
+      "title": "Al hacer clic en una sugerencia", "description": "Mantén pulsada Mayús al hacer clic para añadirla al final del borrador.",
+      "replace": "Sustituir borrador", "append": "Añadir al final"
+    },
+    "language": {
+      "title": "Idioma de las sugerencias", "description": "Usa el idioma de la conversación o de la aplicación.",
+      "auto": "Conversación", "ui": "Aplicación"
+    },
+    "overrides": {
+      "title": "Configuración del modelo",
+      "description": "Deja en blanco el proveedor y el modelo para usar los de la conversación actual.",
+      "customProvider": { "title": "Proveedor", "placeholder": "Usar el proveedor de la sesión activa" },
+      "customModel": { "title": "Modelo", "placeholder": "Usar el modelo de la sesión activa" },
+      "customGuidance": { "title": "Instrucciones personalizadas", "placeholder": "Por ejemplo, sugerir un siguiente paso concreto" },
+      "save": "Guardar configuración del modelo"
+    },
+    "cache": {
+      "title": "Caché de sugerencias", "description": "Elimina las sugerencias guardadas en la caché.",
+      "count": "{count}/{limit} en caché", "clear": "Vaciar caché", "clearing": "Vaciando caché…",
+      "cleared": "Caché vaciada", "error": "No se pudo vaciar la caché."
+    },
+    "preview": {
+      "title": "Vista previa", "description": "Prueba las sugerencias con una respuesta de ejemplo. Haz clic en una para rellenar el borrador de prueba.",
+      "reply": "Respuesta de ejemplo", "placeholder": "Escribe o pega una respuesta de ejemplo…",
+      "generate": "Generar vista previa", "loading": "Generando vista previa…",
+      "draft": "Borrador de prueba", "error": "No se pudo generar la vista previa."
+    }
+  }
+}

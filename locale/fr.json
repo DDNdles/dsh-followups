@@ -1,0 +1,64 @@
+{
+  "bar": {
+    "title": "Suggestions de relance",
+    "ariaLabel": "Suggestions de relance pour cette réponse",
+    "refresh": "Générer de nouvelles suggestions",
+    "dismiss": "Masquer les suggestions pour cette réponse",
+    "loading": "Génération des suggestions…",
+    "insertedHint": "Ajoutée au brouillon",
+    "error": "Impossible de charger les suggestions. Essayez de les régénérer."
+  },
+  "command": {
+    "label": "Suggestions de relance",
+    "description": "Consulter l’état des suggestions, les régénérer ou modifier leurs réglages"
+  },
+  "settings": {
+    "nav": "Suggestions de relance",
+    "description": "Affiche des idées pour poursuivre la conversation sous les réponses terminées.",
+    "loading": "Chargement des réglages…",
+    "loadError": "Impossible de charger les réglages.",
+    "retry": "Réessayer",
+    "saved": "Réglages enregistrés",
+    "saveError": "Impossible d’enregistrer les réglages.",
+    "enabled": { "title": "Activer les suggestions", "description": "Affiche des suggestions à insérer dans votre brouillon." },
+    "mode": {
+      "title": "Mode de génération",
+      "description": "Choisissez comment générer les suggestions de relance.",
+      "llm": { "label": "Modèle", "description": "Utilise un modèle et recourt à des suggestions locales si nécessaire." },
+      "heuristic": { "label": "Local", "description": "Génère les suggestions localement, sans appeler un modèle." },
+      "off": { "label": "Désactivé", "description": "Arrête de générer et d’afficher les suggestions." }
+    },
+    "count": { "title": "Nombre de suggestions", "description": "Choisissez le nombre de suggestions à afficher par réponse." },
+    "scope": {
+      "title": "Réponses concernées", "description": "Choisissez sous quelles réponses afficher des suggestions.",
+      "latest-only": "Dernière réponse", "all-turns": "Toutes les réponses"
+    },
+    "click": {
+      "title": "Au clic sur une suggestion", "description": "Maintenez Maj en cliquant pour insérer la suggestion à la fin du brouillon.",
+      "replace": "Remplacer le brouillon", "append": "Ajouter à la fin"
+    },
+    "language": {
+      "title": "Langue des suggestions", "description": "Suivez la langue de la conversation ou celle de l’application.",
+      "auto": "Conversation", "ui": "Application"
+    },
+    "overrides": {
+      "title": "Personnalisation du modèle",
+      "description": "Laissez le fournisseur et le modèle vides pour utiliser ceux de la conversation en cours.",
+      "customProvider": { "title": "Fournisseur", "placeholder": "Utiliser le fournisseur de la session active" },
+      "customModel": { "title": "Modèle", "placeholder": "Utiliser le modèle de la session active" },
+      "customGuidance": { "title": "Consignes personnalisées", "placeholder": "Par exemple, proposer une prochaine étape concrète" },
+      "save": "Enregistrer les réglages du modèle"
+    },
+    "cache": {
+      "title": "Cache des suggestions", "description": "Supprime les suggestions enregistrées dans le cache.",
+      "count": "{count}/{limit} en cache", "clear": "Vider le cache", "clearing": "Vidage du cache…",
+      "cleared": "Cache vidé", "error": "Impossible de vider le cache."
+    },
+    "preview": {
+      "title": "Aperçu des suggestions", "description": "Essayez les suggestions sur un exemple de réponse. Cliquez sur une suggestion pour remplir le brouillon d’essai.",
+      "reply": "Exemple de réponse", "placeholder": "Saisissez ou collez un exemple de réponse…",
+      "generate": "Générer un aperçu", "loading": "Génération de l’aperçu…",
+      "draft": "Brouillon d’essai", "error": "Impossible de générer l’aperçu."
+    }
+  }
+}

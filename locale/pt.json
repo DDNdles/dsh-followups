@@ -1,0 +1,64 @@
+{
+  "bar": {
+    "title": "Sugestões para continuar",
+    "ariaLabel": "Sugestões para continuar a partir desta resposta",
+    "refresh": "Gerar novas sugestões",
+    "dismiss": "Ocultar as sugestões desta resposta",
+    "loading": "Gerando sugestões…",
+    "insertedHint": "Adicionada ao rascunho",
+    "error": "Não foi possível carregar as sugestões. Tente gerar novamente."
+  },
+  "command": {
+    "label": "Sugestões para continuar",
+    "description": "Consulte o status, gere novas sugestões ou altere as configurações"
+  },
+  "settings": {
+    "nav": "Sugestões para continuar",
+    "description": "Mostra ideias para continuar a conversa abaixo das respostas concluídas.",
+    "loading": "Carregando configurações…",
+    "loadError": "Não foi possível carregar as configurações.",
+    "retry": "Tentar novamente",
+    "saved": "Configurações salvas",
+    "saveError": "Não foi possível salvar as configurações.",
+    "enabled": { "title": "Ativar sugestões", "description": "Mostra ideias que você pode inserir no rascunho." },
+    "mode": {
+      "title": "Modo de geração",
+      "description": "Escolha como gerar sugestões para continuar.",
+      "llm": { "label": "Modelo", "description": "Usa um modelo e recorre a sugestões locais quando necessário." },
+      "heuristic": { "label": "Local", "description": "Gera sugestões localmente, sem consultar um modelo." },
+      "off": { "label": "Desativado", "description": "Para de gerar e exibir sugestões." }
+    },
+    "count": { "title": "Número de sugestões", "description": "Escolha quantas sugestões aparecem por resposta." },
+    "scope": {
+      "title": "Onde exibir", "description": "Escolha em quais respostas exibir sugestões.",
+      "latest-only": "Última resposta", "all-turns": "Todas as respostas"
+    },
+    "click": {
+      "title": "Ao clicar em uma sugestão", "description": "Segure Shift ao clicar para inserir a sugestão no fim do rascunho.",
+      "replace": "Substituir rascunho", "append": "Adicionar ao final"
+    },
+    "language": {
+      "title": "Idioma das sugestões", "description": "Use o idioma da conversa ou do aplicativo.",
+      "auto": "Conversa", "ui": "Aplicativo"
+    },
+    "overrides": {
+      "title": "Configurações do modelo",
+      "description": "Deixe o provedor e o modelo em branco para usar os da conversa atual.",
+      "customProvider": { "title": "Provedor", "placeholder": "Usar o provedor da sessão ativa" },
+      "customModel": { "title": "Modelo", "placeholder": "Usar o modelo da sessão ativa" },
+      "customGuidance": { "title": "Instruções personalizadas", "placeholder": "Por exemplo, sugerir um próximo passo concreto" },
+      "save": "Salvar configurações do modelo"
+    },
+    "cache": {
+      "title": "Cache de sugestões", "description": "Remove as sugestões armazenadas no cache.",
+      "count": "{count}/{limit} em cache", "clear": "Limpar cache", "clearing": "Limpando cache…",
+      "cleared": "Cache limpo", "error": "Não foi possível limpar o cache."
+    },
+    "preview": {
+      "title": "Prévia das sugestões", "description": "Teste sugestões com uma resposta de exemplo. Clique em uma sugestão para preencher o rascunho de teste.",
+      "reply": "Resposta de exemplo", "placeholder": "Digite ou cole uma resposta de exemplo…",
+      "generate": "Gerar prévia", "loading": "Gerando prévia…",
+      "draft": "Rascunho de teste", "error": "Não foi possível gerar a prévia."
+    }
+  }
+}

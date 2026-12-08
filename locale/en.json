@@ -1,0 +1,64 @@
+{
+  "bar": {
+    "title": "Follow-up suggestions",
+    "ariaLabel": "Follow-up suggestions for this reply",
+    "refresh": "Regenerate follow-ups",
+    "dismiss": "Hide follow-ups for this reply",
+    "loading": "Generating follow-up suggestions…",
+    "insertedHint": "Added to draft",
+    "error": "Couldn’t load suggestions. Try refreshing."
+  },
+  "command": {
+    "label": "Follow-up Suggestions",
+    "description": "View status, regenerate suggestions, or change follow-up settings"
+  },
+  "settings": {
+    "nav": "Follow-up Suggestions",
+    "description": "Show suggested next prompts below completed replies.",
+    "loading": "Loading follow-up settings…",
+    "loadError": "Couldn’t load follow-up settings.",
+    "retry": "Try again",
+    "saved": "Settings saved",
+    "saveError": "Couldn’t save settings.",
+    "enabled": { "title": "Enable follow-up suggestions", "description": "Offer prompts you can add to your draft." },
+    "mode": {
+      "title": "Generation mode",
+      "description": "Choose how follow-up prompts are generated.",
+      "llm": { "label": "Model", "description": "Use a model to suggest next prompts, with local suggestions as a fallback." },
+      "heuristic": { "label": "Local", "description": "Generate suggestions locally without a model request." },
+      "off": { "label": "Off", "description": "Stop generating and showing follow-up suggestions." }
+    },
+    "count": { "title": "Suggestion count", "description": "Choose how many prompts to show per reply." },
+    "scope": {
+      "title": "Display scope", "description": "Choose which replies show suggestions.",
+      "latest-only": "Latest reply", "all-turns": "All replies"
+    },
+    "click": {
+      "title": "On suggestion click", "description": "Hold Shift and click to append to your draft.",
+      "replace": "Replace draft", "append": "Append"
+    },
+    "language": {
+      "title": "Suggestion language", "description": "Follow the conversation or match the app language.",
+      "auto": "Conversation", "ui": "App language"
+    },
+    "overrides": {
+      "title": "Model overrides",
+      "description": "Leave the provider and model blank to follow the conversation’s model.",
+      "customProvider": { "title": "Provider", "placeholder": "Use active session provider" },
+      "customModel": { "title": "Model", "placeholder": "Use active session model" },
+      "customGuidance": { "title": "Custom guidance", "placeholder": "For example, suggest a practical next step" },
+      "save": "Save overrides"
+    },
+    "cache": {
+      "title": "Suggestion cache", "description": "Remove saved suggestions from the cache.",
+      "count": "{count}/{limit} cached", "clear": "Clear cache", "clearing": "Clearing…",
+      "cleared": "Cache cleared", "error": "Couldn’t clear the cache."
+    },
+    "preview": {
+      "title": "Suggestion preview", "description": "Try suggestions on a sample reply. Clicking a suggestion fills the preview draft.",
+      "reply": "Sample assistant reply", "placeholder": "Paste or type a sample reply…",
+      "generate": "Generate preview", "loading": "Generating preview…",
+      "draft": "Preview draft", "error": "Couldn’t generate a preview."
+    }
+  }
+}
