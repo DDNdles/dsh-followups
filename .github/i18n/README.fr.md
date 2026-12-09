@@ -57,7 +57,7 @@ Un **plugin de suggestions de relance** pour **DeepSeek Harness (DSH)**. Après 
 
 ## Installation et utilisation
 
-Téléchargez `dsh-followups-0.1.4.tgz` depuis [Releases](https://github.com/DDNdles/dsh-followups/releases) ou compilez depuis les sources :
+Téléchargez `dsh-followups-0.1.5.tgz` depuis [Releases](https://github.com/DDNdles/dsh-followups/releases) ou compilez depuis les sources :
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +65,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Client Desktop :
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

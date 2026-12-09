@@ -13,7 +13,6 @@ import { completedTurn, userTextForTurn, visibleReply, type ChatSnapshot } from 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
   Button: ({ icon, ...props }: { icon?: React.ReactNode }) => createElement('button', props, icon),
   IconCheckOutlineRegular: () => createElement('svg'),
-  IconChevronRightOutlineRegular: () => createElement('svg'),
   IconCloseOutlineRegular: () => createElement('svg'),
   IconRefreshOutlineRegular: () => createElement('svg'),
 }));
@@ -82,6 +81,8 @@ describe('follow-up bar', () => {
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-bar\s*\{[^}]*\border:\s*20;/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-bar\s*\{[^}]*\bmargin-top:\s*-6px;/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chips\s*\{[^}]*\bflex-direction:\s*column;/u);
+    expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chip\s*\{[^}]*\bborder:\s*0;/u);
+    expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chip\s*\{[^}]*\bfont-size:\s*12px;/u);
     expect(FOLLOWUPS_CSS).not.toContain('.dfu-settings');
 
     const chat = snapshot();
@@ -97,6 +98,7 @@ describe('follow-up bar', () => {
     const props = { loadingLabel: 'Generating…', suggestions, canInsert: true, onInsert: vi.fn() };
     const markup = renderToStaticMarkup(createElement(SuggestionChips, { ...props, busy: false }));
     expect(markup.match(/type="button"/g)).toHaveLength(3);
+    expect(markup).toContain('M3.5 2.5V8.5A1.5 1.5 0 0 0 5 10H12.5');
     expect(markup).toContain('Follow-up question 3?');
 
     const loading = renderToStaticMarkup(createElement(SuggestionChips, { ...props, busy: true }));

@@ -15,7 +15,6 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
 
   export type IconComponent = (props: IconProps) => JSX.Element;
 
-  export const IconChevronRightOutlineRegular: IconComponent;
   export const IconCheckOutlineRegular: IconComponent;
   export const IconCloseOutlineRegular: IconComponent;
   export const IconRefreshOutlineRegular: IconComponent;

@@ -67,7 +67,7 @@ A **post-reply follow-up suggestion plugin** for **DeepSeek Harness (DSH)**. Aft
 
 ### Install the Plugin
 
-Download `dsh-followups-0.1.4.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases), or build from source:
+Download `dsh-followups-0.1.5.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases), or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +89,7 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run the bundled CLI while Desktop is closed and restart:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
