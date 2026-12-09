@@ -1,6 +1,6 @@
 {
   "name": "dsh-followups",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Contextual follow-up suggestions rendered below completed replies with one-click draft insertion for DeepSeek Harness",
   "icon": "./icon.svg",
@@ -72,8 +72,7 @@
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-settings"
+        "@deepseek-ai/dsh-client-ui-layout"
       ]
     }
   },

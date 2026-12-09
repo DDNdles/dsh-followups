@@ -1,5 +1,4 @@
 import { excerpt } from '../core/prompt.js';
-import { clampSuggestionCount, MIN_SUGGESTIONS, type FollowUpSettings, type FollowUpSuggestion } from '../core/types.js';
 
 interface ChatBlock {
   type?: string;
@@ -23,12 +22,10 @@ interface ClosingReply {
   blocks: readonly ChatBlock[];
 }
 
-export function completedTurn(snapshot: ChatSnapshot | undefined, settings: FollowUpSettings | null, turn: number) {
-  if (!snapshot || !settings?.enabled || settings.mode === 'off') return undefined;
-  if (settings.displayScope === 'latest-only' && snapshot.timeline.turnOrder.at(-1) !== turn) return undefined;
+export function completedTurn(snapshot: ChatSnapshot | undefined, turn: number) {
+  if (!snapshot || snapshot.timeline.turnOrder.at(-1) !== turn) return undefined;
   const entry = snapshot.timeline.turns.get(turn);
-  if (entry?.end?.data.reason.kind !== 'completed') return undefined;
-  return entry;
+  return entry?.end?.data.reason.kind === 'completed' ? entry : undefined;
 }
 
 export function visibleReply(entry: ChatTurn | undefined, seq: number) {
@@ -43,12 +40,8 @@ export function visibleReply(entry: ChatTurn | undefined, seq: number) {
 export function userTextForTurn(snapshot: ChatSnapshot | undefined, turn: number): string {
   if (!snapshot) return '';
   const user = snapshot.locations.getTurn(turn)
-    .map((key) => snapshot.nodes.get(key)).find((node) => node?.kind === 'user');
+    .map((key) => snapshot.nodes.get(key))
+    .find((node) => node?.kind === 'user');
   const content = (user?.data as { content?: readonly ChatBlock[] } | undefined)?.content ?? [];
   return excerpt(content.flatMap((block) => block.type === 'text' ? [block.text ?? ''] : []).join('\n'), 1800);
-}
-
-export function displaySuggestions(suggestions: readonly FollowUpSuggestion[] | undefined, count: number) {
-  if (!suggestions || suggestions.length < MIN_SUGGESTIONS) return [];
-  return suggestions.slice(0, clampSuggestionCount(count));
 }

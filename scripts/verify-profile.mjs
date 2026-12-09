@@ -104,7 +104,18 @@ async function verifyContext(tarballOption) {
     const ctx = new Context();
     new TypertRegistry(ctx);
     ctx.provide('remoteAccess', { decide: () => ({ allowed: true }) });
-    ctx.provide('llm', {});
+    ctx.provide('agentDefaultModel', { currentSelection: () => ({ provider: 'verify', model: 'verify-model' }) });
+    ctx.provide('llm', {
+      async *stream() {
+        yield { type: 'block-start', index: 0, blockType: 'text' };
+        yield {
+          type: 'text-delta',
+          index: 0,
+          text: JSON.stringify({ suggestions: ['Show a minimal test.', 'Explain the edge cases.', 'What should I try next?'] }),
+        };
+        yield { type: 'finish', reason: { kind: 'stop' } };
+      },
+    });
     const gateway = new TypertGatewayService(ctx, {
       websocketHeartbeatIntervalMs: 2000,
       streamInboxBytes: 262144,
@@ -113,13 +124,18 @@ async function verifyContext(tarballOption) {
     const fiber = ctx.plugin(plugin, { dataDir: ':memory:' });
     try {
       await fiber;
-      for (const endpoint of ['call', 'settings', 'updateSettings', 'getForTurn', 'regenerate', 'preview', 'clearCache', 'status']) {
+      for (const endpoint of ['call', 'getForTurn', 'regenerate']) {
         check(gateway.claimsEndpoint(`dshFollowups/${endpoint}`), `Missing RPC endpoint ${endpoint}.`);
       }
       const remote = ctx.get('dshFollowups');
-      const result = await remote.preview({ mode: 'heuristic', assistantText: 'Here is a short example.' }, new AbortController().signal);
-      check(result.record?.suggestions.length >= 3, 'Host preview returned fewer than three suggestions.');
-      record('context', 'Packed host activated and its preview returned suggestions.');
+      const turnRecord = await remote.getForTurn({
+        sessionId: 'verify-session',
+        turn: 1,
+        seq: 1,
+        assistantText: 'Here is a short example.',
+      });
+      check(turnRecord?.suggestions.length === 3, 'Host getForTurn did not return three suggestions.');
+      record('context', 'Packed host activated and getForTurn returned three suggestions.');
     } finally {
       await fiber.dispose();
     }

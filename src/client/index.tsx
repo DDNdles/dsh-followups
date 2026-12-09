@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react';
-import { IconChevronRightOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives';
 import de from '../../locale/de.json' with { type: 'json' };
 import en from '../../locale/en.json' with { type: 'json' };
 import es from '../../locale/es.json' with { type: 'json' };
@@ -11,16 +10,11 @@ import zh from '../../locale/zh.json' with { type: 'json' };
 import { FollowUpBar } from './FollowUpBar.js';
 import { flattenDictionary, type LocaleRuntime } from './locale.js';
 import type { RpcContext } from './rpc.js';
-import { FollowUpsSettingsSection } from './settings.js';
 import { FollowUpsStore } from './store.js';
 import { FOLLOWUPS_CSS } from './styles.js';
 
 const NS = 'dsh-followups';
 type Dispose = () => void;
-
-function FollowUpsIcon({ size = 16 }: { size?: number }) {
-  return <IconChevronRightOutlineRegular size={size} aria-hidden />;
-}
 
 interface ClientContext extends RpcContext {
   locale: LocaleRuntime;
@@ -31,7 +25,6 @@ interface ClientContext extends RpcContext {
       id: string;
       locale: string;
       order?: number;
-      label?: () => string;
       inject?: (sessionId: string) => Partial<Props>;
     }, component: ComponentType<Props>): Dispose;
   };
@@ -45,7 +38,7 @@ export function apply(ctx: ClientContext) {
     Object.entries({ zh, en, ja, de, es, fr, pt, ru }).map(([language, dictionary]) => [language, flattenDictionary(dictionary)]),
   )));
   const t = ctx.locale.bind(NS);
-  const store = new FollowUpsStore(ctx);
+  const store = new FollowUpsStore();
 
   ctx.effect(() => {
     const style = document.createElement('style');
@@ -55,15 +48,11 @@ export function apply(ctx: ClientContext) {
     return () => style.remove();
   });
 
-  ctx.effect(() => ctx.slots.inject('settings.section', () => ctx.slots.register({
-    name: 'settings.section', id: NS, order: 27, label: () => t('settings.nav'), locale: NS,
-    inject: () => ({ ctx, t, store }),
-  }, FollowUpsSettingsSection)));
-  ctx.effect(() => ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
-    name: 'settings.section.icon', id: NS, locale: NS,
-  }, ({ size }: { size?: number }) => <FollowUpsIcon size={size ?? 16} />)));
   ctx.effect(() => ctx.slots.inject('conversation.chat.turnTail', () => ctx.slots.register({
-    name: 'conversation.chat.turnTail', id: NS, order: 20, locale: NS,
+    name: 'conversation.chat.turnTail',
+    id: NS,
+    order: 20,
+    locale: NS,
     inject: (sessionId) => ({ sessionId, ctx, t, store }),
   }, FollowUpBar)));
 }

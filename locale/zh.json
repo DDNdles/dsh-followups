@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "后续建议",
-    "description": "在助手每次完成回复后，于原生消息操作栏正下方竖排展示 3–5 条贴合上下文的后续追问建议，点击直接填入输入框但不自动发送，支持模型生成、8 语言本地兜底与原生设置页配置",
+    "description": "在助手每次完成回复后，于原生消息操作栏正下方竖排展示 3 条由当前会话模型生成的后续追问建议，点击直接填入输入框但不自动发送，按住 Shift 点击可追加到草稿",
     "detail": "docs/DETAIL.zh.md"
   },
   "bar": {
@@ -12,54 +12,5 @@
     "loading": "正在生成后续建议…",
     "insertedHint": "已填入输入框",
     "error": "未能加载建议，请重新生成。"
-  },
-  "settings": {
-    "nav": "后续建议",
-    "description": "在已完成的回复下方显示可继续追问的内容。",
-    "loading": "正在加载后续建议设置…",
-    "loadError": "未能加载后续建议设置。",
-    "retry": "重试",
-    "saved": "设置已保存",
-    "saveError": "未能保存设置。",
-    "enabled": { "title": "启用后续建议", "description": "点击建议即可填入输入框。" },
-    "mode": {
-      "title": "生成方式",
-      "description": "选择后续建议的生成方式。",
-      "llm": { "label": "模型生成", "description": "由模型生成建议，模型不可用时改用本地规则。" },
-      "heuristic": { "label": "本地规则", "description": "在本地生成建议，无需调用模型。" },
-      "off": { "label": "关闭", "description": "停止生成和显示后续建议。" }
-    },
-    "count": { "title": "建议数量", "description": "设置每条回复下显示几条建议。" },
-    "scope": {
-      "title": "显示范围", "description": "选择在哪些回复下显示建议。",
-      "latest-only": "仅最新回复", "all-turns": "所有回复"
-    },
-    "click": {
-      "title": "点击建议时", "description": "按住 Shift 点击，可将建议追加到当前草稿。",
-      "replace": "替换草稿", "append": "追加"
-    },
-    "language": {
-      "title": "建议语言", "description": "跟随对话语言或使用界面语言。",
-      "auto": "跟随对话", "ui": "界面语言"
-    },
-    "overrides": {
-      "title": "模型配置",
-      "description": "供应商和模型留空时，默认使用当前会话的配置。",
-      "customProvider": { "title": "供应商", "placeholder": "跟随当前会话的供应商" },
-      "customModel": { "title": "模型", "placeholder": "跟随当前会话的模型" },
-      "customGuidance": { "title": "自定义指引", "placeholder": "例如：优先给出一个可执行的下一步" },
-      "save": "保存模型配置"
-    },
-    "cache": {
-      "title": "建议缓存", "description": "清除已缓存的后续建议。",
-      "count": "已缓存 {count}/{limit}", "clear": "清空缓存", "clearing": "正在清空…",
-      "cleared": "缓存已清空", "error": "未能清空缓存。"
-    },
-    "preview": {
-      "title": "建议预览", "description": "用示例回复试生成建议。点击建议可填入预览草稿。",
-      "reply": "助手回复示例", "placeholder": "粘贴或输入一段示例回复…",
-      "generate": "生成预览", "loading": "正在生成预览…",
-      "draft": "预览草稿", "error": "未能生成预览。"
-    }
   }
 }

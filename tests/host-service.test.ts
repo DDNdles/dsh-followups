@@ -13,8 +13,7 @@ import type { FollowUpTurnRecord } from '../src/core/types.js';
 import { FollowUpCache, MAX_CACHE_ENTRIES, type TurnKey } from '../src/host/cache.js';
 import * as plugin from '../src/host/index.js';
 import type { FollowUpsRpcService } from '../src/host/rpc.js';
-import { FollowUpsService, type TurnRequest } from '../src/host/service.js';
-import { FollowUpSettingsStore } from '../src/host/settings.js';
+import { FollowUpsService, TIMEOUT_MS, type TurnRequest } from '../src/host/service.js';
 
 declare module '@deepseek-ai/dsh-typert-protocol/types' {
   interface PrincipalMap {
@@ -98,20 +97,25 @@ function record(turn: number, seq = turn * 4): FollowUpTurnRecord {
     turn,
     seq,
     suggestions: [
-      { id: 'verify', text: 'Show me a test for the configuration.', category: 'verify' },
-      { id: 'deepen', text: 'Explain the implementation choices.', category: 'deepen' },
-      { id: 'expand', text: 'What edge cases should I consider?', category: 'expand' },
+      { id: 'followup-1', text: 'Show me a test for the configuration.' },
+      { id: 'followup-2', text: 'Explain the implementation choices.' },
+      { id: 'followup-3', text: 'What edge cases should I consider?' },
     ],
-    source: 'heuristic',
-    language: 'en',
     generatedAt: 1000 + turn,
+    model: route.model,
   };
 }
 
 const MODEL_SUGGESTIONS = [
-  { text: 'Which malformed settings can I use as a test case?', category: 'verify' },
-  { text: 'Help me compare strict and permissive validation.', category: 'expand' },
-  { text: 'Where should I call this validator in the startup flow?', category: 'next' },
+  'Which malformed settings can I use as a test case?',
+  'Help me compare strict and permissive validation.',
+  'Where should I call this validator in the startup flow?',
+];
+
+const ALT_SUGGESTIONS = [
+  'Show me how to report validation errors clearly.',
+  'Give me a minimal schema example to start from.',
+  'What defaults make sense when a field is omitted?',
 ];
 
 async function* modelStream(suggestions = MODEL_SUGGESTIONS): AsyncIterable<StreamChunk> {
@@ -130,18 +134,7 @@ function turnRequest(seq = 3): TurnRequest {
   return { sessionId, turn: 1, seq, ...conversation };
 }
 
-describe('settings and disk cache', () => {
-  test('clamps counts and timeouts and rejects invalid partial updates', () => {
-    const directory = temporaryDirectory();
-    const store = new FollowUpSettingsStore(directory);
-    expect(store.get()).toMatchObject({ count: 3, timeoutMs: 12_000 });
-    expect(store.update({ count: -20, timeoutMs: 1 })).toMatchObject({ count: 3, timeoutMs: 2_000 });
-    expect(store.update({ count: 12, timeoutMs: 90_000 })).toMatchObject({ count: 5, timeoutMs: 30_000 });
-    expect(() => store.update({ count: 4, mode: 'invalid' })).toThrow(/mode/u);
-    expect(new FollowUpSettingsStore(directory).get()).toMatchObject({ count: 5, timeoutMs: 30_000, mode: 'llm' });
-    expect(fs.readdirSync(directory)).toEqual(['settings.json']);
-  });
-
+describe('disk cache', () => {
   test('persists, reloads, and evicts the least recently used of 200 turns', async () => {
     const directory = temporaryDirectory();
     const seeded = Array.from({ length: MAX_CACHE_ENTRIES }, (_, turn) => record(turn));
@@ -155,8 +148,6 @@ describe('settings and disk cache', () => {
     expect(restored.get(seeded[0], false)?.turn).toBe(0);
     expect(restored.get(seeded[1], false)).toBeNull();
     expect(restored.get(record(MAX_CACHE_ENTRIES), false)?.turn).toBe(MAX_CACHE_ENTRIES);
-    await restored.clear();
-    expect(new FollowUpCache(directory).size).toBe(0);
     expect(fs.readdirSync(directory)).toEqual(['cache.json']);
   });
 
@@ -172,51 +163,37 @@ describe('settings and disk cache', () => {
 });
 
 describe('follow-up generation service', () => {
-  test('streams the configured route and pads a one-item model response', async () => {
-    const stream = vi.fn((request: GenerateOptions) => modelStream(MODEL_SUGGESTIONS.slice(0, 1)));
-    const service = streamService(stream);
-    await service.updateSettings({ customProvider: 'custom-provider', customModel: 'custom-model', count: 4 });
-    const result = await service.getForTurn(turnRequest());
-    expect(stream).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
-      provider: 'custom-provider', model: 'custom-model', purpose: 'followups', temperature: 0.4, maxTokens: 360,
-    }));
-    expect(result.record).toMatchObject({ source: 'hybrid', model: 'custom-model', suggestions: expect.any(Array) });
-    expect(result.record?.suggestions).toHaveLength(4);
-    expect(result.record?.suggestions[0].text).toBe(MODEL_SUGGESTIONS[0].text);
-  });
-
-  test('returns heuristics when the stream throws, finishes in error, or has no route', async () => {
+  test('rejects directly without fallback when stream fails, errors, returns too few items, or has no route', async () => {
     const throwing = vi.fn(async function* (): AsyncIterable<StreamChunk> { throw new Error('provider failed'); });
     const failing = vi.fn(async function* (): AsyncIterable<StreamChunk> {
       yield { type: 'finish', reason: { kind: 'error', failure: { code: 'FAIL', message: 'provider failed' } } };
     });
+    const partial = vi.fn(() => modelStream(MODEL_SUGGESTIONS.slice(0, 1)));
     const noRoute = vi.fn(() => modelStream());
-    for (const service of [streamService(throwing), streamService(failing), createService({ llm: { stream: noRoute } })]) {
-      const result = await service.getForTurn(turnRequest());
-      expect(result.record?.source).toBe('heuristic');
-      expect(result.record?.suggestions).toHaveLength(3);
-    }
-    expect(throwing).toHaveBeenCalledOnce();
-    expect(failing).toHaveBeenCalledOnce();
+
+    await expect(streamService(throwing).getForTurn(turnRequest())).rejects.toThrow('provider failed');
+    await expect(streamService(failing).getForTurn(turnRequest())).rejects.toThrow('provider failed');
+    await expect(streamService(partial).getForTurn(turnRequest())).rejects.toThrow(/Expected 3/u);
+    await expect(createService({ llm: { stream: noRoute } }).getForTurn(turnRequest())).rejects.toThrow(/No model route/u);
     expect(noRoute).not.toHaveBeenCalled();
   });
 
-  test('times out an adapter that ignores cancellation', async () => {
+  test('aborts the LLM stream when TIMEOUT_MS elapses', async () => {
     vi.useFakeTimers();
-    const stream = vi.fn(async function* (_request: GenerateOptions): AsyncIterable<StreamChunk> {
-      await new Promise<void>(() => undefined);
+    const stream = vi.fn(async function* (request: GenerateOptions): AsyncIterable<StreamChunk> {
+      await new Promise<void>((_resolve, reject) => {
+        request.signal?.addEventListener('abort', () => reject(request.signal?.reason), { once: true });
+      });
     });
     const service = streamService(stream);
-    await service.updateSettings({ timeoutMs: 2000 });
     const waiting = service.getForTurn(turnRequest());
-    await vi.advanceTimersByTimeAsync(2000);
-    const result = await waiting;
+    const assertion = expect(waiting).rejects.toThrow(/timed out/u);
+    await vi.advanceTimersByTimeAsync(TIMEOUT_MS);
+    await assertion;
     expect(stream.mock.calls[0][0].signal?.aborted).toBe(true);
-    expect(result.record?.source).toBe('heuristic');
-    expect(result.record?.suggestions).toHaveLength(3);
   });
 
-  test('prewarms asynchronously, shares the in-flight request across sequence aliases, and keeps the log untouched', async () => {
+  test('prewarms asynchronously, shares in-flight work across sequence aliases, and excludes reasoning', async () => {
     const { ctx, sessions, session } = liveSession();
     const started = Promise.withResolvers<void>();
     const release = Promise.withResolvers<void>();
@@ -234,11 +211,10 @@ describe('follow-up generation service', () => {
       const waiting = service.getForTurn(request);
       const same = service.getForTurn({ ...request, seq: end.seq });
       expect(waiting).toBe(same);
-      expect(service.status().inFlight).toBe(1);
       release.resolve();
       const [result, duplicate] = await Promise.all([waiting, same]);
       expect(result).toEqual(duplicate);
-      expect(result.record).toMatchObject({ seq: end.seq, source: 'llm', model: route.model });
+      expect(result).toMatchObject({ seq: end.seq, model: route.model });
       expect(stream).toHaveBeenCalledOnce();
       const modelRequest = stream.mock.calls[0][0];
       expect(modelRequest.messages[0].content).toEqual([expect.objectContaining({ text: expect.stringContaining(conversation.assistantText) })]);
@@ -251,35 +227,14 @@ describe('follow-up generation service', () => {
     }
   });
 
-  test('keeps an explicit UI locale when a foreground request starts before the prewarm', async () => {
-    const { ctx, sessions, session } = liveSession();
-    const release = Promise.withResolvers<void>();
-    const stream = vi.fn(async function* (_request: GenerateOptions) {
-      await release.promise;
-      yield* modelStream();
-    });
-    const service = createService({ llm: { stream }, sessions });
-    await service.updateSettings({ languageMode: 'ui' });
-    const unsubscribe = ctx.on('session/event', (observed, event) => service.onSessionEvent(observed, event));
-    try {
-      const { request } = endTurn(session, 1);
-      const waiting = service.getForTurn({ ...request, uiLocale: 'de-DE' });
-      await nextTick();
-      expect(stream).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ system: expect.stringContaining('German') }));
-      release.resolve();
-      expect((await waiting).record?.language).toBe('de');
-    } finally {
-      release.resolve();
-      unsubscribe();
-    }
-  });
-
   test('cancels prior work when a newer turn starts and skips aborted or failed turns', async () => {
     const { ctx, sessions, session } = liveSession();
     const ready = Promise.withResolvers<GenerateOptions>();
     const stream = vi.fn(async function* (request: GenerateOptions): AsyncIterable<StreamChunk> {
       ready.resolve(request);
-      await new Promise<void>(() => undefined);
+      await new Promise<void>((_resolve, reject) => {
+        request.signal?.addEventListener('abort', () => reject(request.signal?.reason), { once: true });
+      });
     });
     const service = createService({ llm: { stream }, sessions });
     const unsubscribe = ctx.on('session/event', (observed, event) => service.onSessionEvent(observed, event));
@@ -288,73 +243,52 @@ describe('follow-up generation service', () => {
       const waiting = service.getForTurn(request);
       const modelRequest = await ready.promise;
       endTurn(session, 2, { kind: 'error', error: { message: 'failed', code: 'TEST' } });
-      await waiting;
+      await expect(waiting).rejects.toThrow();
       endTurn(session, 3, { kind: 'aborted', reason: { kind: 'user' } });
       await nextTick();
       expect(modelRequest.signal?.aborted).toBe(true);
       expect(stream).toHaveBeenCalledOnce();
-      expect(service.status()).toMatchObject({ inFlight: 0, cacheEntries: 0 });
     } finally {
       unsubscribe();
     }
   });
 
-  test('regenerates at higher temperature, asks the model to avoid previous prompts, and filters repeats', async () => {
-    const stream = vi.fn((_request: GenerateOptions) => modelStream());
+  test('regenerates at higher temperature and passes previous suggestions to avoid', async () => {
+    const stream = vi.fn()
+      .mockImplementationOnce(() => modelStream(MODEL_SUGGESTIONS))
+      .mockImplementationOnce(() => modelStream(ALT_SUGGESTIONS));
     const service = streamService(stream);
     const original = await service.getForTurn(turnRequest());
     const refreshed = await service.regenerate(turnRequest());
     expect(stream).toHaveBeenCalledTimes(2);
-    expect(stream.mock.calls[1][0]).toMatchObject({ temperature: 0.65, system: expect.stringContaining(MODEL_SUGGESTIONS[0].text) });
-    expect(refreshed.record?.suggestions).toHaveLength(3);
-    expect(refreshed.record?.suggestions.map(({ text }) => text)).not.toContain(original.record?.suggestions[0].text);
+    expect(stream.mock.calls[1][0]).toMatchObject({ temperature: 0.65, system: expect.stringContaining(MODEL_SUGGESTIONS[0]) });
+    expect(refreshed.suggestions.map(({ text }) => text)).toEqual(ALT_SUGGESTIONS);
+    expect(refreshed.suggestions.map(({ text }) => text)).not.toContain(original.suggestions[0].text);
   });
 
-  test('returns cached conversation-language suggestions even when the UI locale differs', async () => {
-    const stream = vi.fn((_request: GenerateOptions) => modelStream());
-    const service = streamService(stream);
-    const request = { ...turnRequest(), uiLocale: 'de-DE' };
-    const first = await service.getForTurn(request);
-    expect(first.record?.language).toBe('en');
-    expect(await service.getForTurn({ sessionId, turn: request.turn, seq: request.seq, uiLocale: request.uiLocale })).toEqual(first);
-    expect(stream).toHaveBeenCalledOnce();
-  });
-
-  test('can query a session whose turn completed before plugin activation', async () => {
+  test('queries historical session turns completed before plugin activation', async () => {
     const { sessions, session } = liveSession();
     const { request, end } = endTurn(session, 1);
-    endTurn(session, 2, { kind: 'completed' }, {
-      userText: 'Where do I register the command?',
-      assistantText: 'Register it through the commands service.',
-    });
     const dispose = vi.fn();
     const read = vi.fn(async () => ({ events: session.snapshotEvents(), [Symbol.dispose]: dispose }));
     const stream = vi.fn((_request: GenerateOptions) => modelStream());
     const service = createService({ sessions, sessionQuery: { read }, llm: { stream } });
-    expect((await service.getForTurn(request)).record?.seq).toBe(end.seq);
+    expect((await service.getForTurn(request)).seq).toBe(end.seq);
     expect(JSON.stringify(stream.mock.calls[0][0].messages)).toContain(conversation.assistantText);
-    expect(JSON.stringify(stream.mock.calls[0][0].messages)).not.toContain('Register it through the commands service.');
     expect(dispose).toHaveBeenCalledOnce();
-    expect((await service.refreshLatest(session)).record?.turn).toBe(2);
-  });
-
-  test('honors off mode and runs a localized preview without caching it', async () => {
-    const service = createService();
-    await service.updateSettings({ mode: 'off', languageMode: 'ui' });
-    expect(await service.getForTurn(turnRequest())).toEqual({ enabled: false, record: null });
-    const preview = await service.preview({ ...conversation, mode: 'heuristic', uiLocale: 'pt-BR' });
-    expect(preview.record).toMatchObject({ source: 'heuristic', language: 'pt' });
-    expect(preview.record?.suggestions).toHaveLength(3);
-    expect(service.status().cacheEntries).toBe(0);
   });
 });
 
 describe('DSH entry points', () => {
-  test('mounts each RPC and checks owner permissions in the actual Typert gateway', async () => {
+  test('mounts getForTurn, regenerate, and call in the real Typert gateway and enforces owner checks', async () => {
     const ctx = new Context();
     new TypertRegistry(ctx);
     ctx.provide('remoteAccess', { decide: () => ({ kind: 'allow' }) });
-    ctx.provide('llm', {});
+    ctx.provide('agentDefaultModel', { currentSelection: () => route });
+    const stream = vi.fn()
+      .mockImplementationOnce(() => modelStream(MODEL_SUGGESTIONS))
+      .mockImplementationOnce(() => modelStream(ALT_SUGGESTIONS));
+    ctx.provide('llm', { stream });
     const gateway = new TypertGatewayService(ctx, {
       websocketHeartbeatIntervalMs: 2000, streamInboxBytes: 262144, websocketCompression: 'deflate',
     });
@@ -373,24 +307,16 @@ describe('DSH entry points', () => {
     try {
       await fiber;
       const denied = { ...owner, principal: { kind: 'followups-test-guest' as const } };
-      await expect(invoke('settings', { payload: {} })).resolves.toMatchObject({ count: 3 });
-      await expect(invoke('updateSettings', { payload: { count: 4, mode: 'heuristic' } })).resolves.toMatchObject({ count: 4 });
-      const localOwner = { ...owner, interactions: undefined } as unknown as PeerScope;
-      await expect(invoke('updateSettings', { payload: { count: 4 } }, localOwner)).resolves.toMatchObject({ count: 4 });
+      const silent = { ...owner, interactions: 'none' as const };
+      await expect(invoke('getForTurn', { payload: turnRequest() }, denied)).rejects.toMatchObject({ code: 'followups/unauthorized' });
+      await expect(invoke('call', { endpoint: 'regenerate', payload: turnRequest() }, silent)).rejects.toMatchObject({ code: 'followups/unauthorized' });
+      await expect(invoke('getForTurn', { payload: { seq: -1 } })).rejects.toMatchObject({ code: 'followups/invalid' });
+      await expect(invoke('getForTurn', { payload: turnRequest() })).resolves.toMatchObject({ model: route.model });
       const inProcess = ctx.extend({ invocation: { peer: { interactions: 'answer' } } });
       const localRpc = inProcess.get('dshFollowups') as FollowUpsRpcService;
-      await expect(localRpc.updateSettings({ count: 4 }, remoteSignal)).resolves.toMatchObject({ count: 4 });
-      await expect(invoke('status', { payload: {} })).resolves.toMatchObject({ enabled: true, cacheEntries: 0 });
-      await expect(invoke('updateSettings', { payload: { enabled: false } }, denied)).rejects.toMatchObject({ code: 'followups/unauthorized' });
-      const silent = { ...owner, interactions: 'none' as const };
-      await expect(invoke('call', { endpoint: 'clearCache', payload: {} }, silent)).rejects.toMatchObject({ code: 'followups/unauthorized' });
-      await expect(invoke('getForTurn', { payload: { seq: -1 } })).rejects.toMatchObject({ code: 'followups/invalid' });
-      const result = await invoke('getForTurn', { payload: turnRequest() });
-      expect(result).toMatchObject({ record: { source: 'heuristic' } });
-      await expect(invoke('regenerate', { payload: turnRequest() })).resolves.toMatchObject({ enabled: true });
-      await expect(invoke('preview', { payload: { mode: 'heuristic', ...conversation } })).resolves.toMatchObject({ enabled: true });
-      await expect(invoke('clearCache', { payload: {} })).resolves.toEqual({ cleared: 1 });
-      await expect(invoke('call', { endpoint: 'status', payload: {} })).resolves.toMatchObject({ cacheEntries: 0 });
+      await expect(localRpc.regenerate(turnRequest())).resolves.toMatchObject({
+        suggestions: ALT_SUGGESTIONS.map((text, index) => ({ id: `followup-${index + 1}`, text })),
+      });
     } finally {
       await fiber.dispose();
     }

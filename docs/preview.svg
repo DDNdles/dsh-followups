@@ -1,79 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title description">
-<title id="title">Follow-up suggestions</title>
-<desc id="description">Click to fill · Send when ready</desc>
-<g font-family="system-ui,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
-<rect x="0" y="0" width="640" height="300" rx="14" fill="#F5F6FC" stroke="none"/>
-<g transform="translate(14 14)">
-<rect x="0" y="0" width="298" height="272" rx="12" fill="#FFFFFF" stroke="#E1E8F4"/>
-<rect x="14" y="14" width="6" height="6" rx="2" fill="#3A7BE0" stroke="none"/>
-<text x="27" y="21" font-size="9" font-weight="700" text-anchor="start" fill="#64748B">COMPLETED REPLY</text>
-<text x="15" y="43" font-size="10" font-weight="550" text-anchor="start" fill="#263A55">The plan is ready. Start by verifying the key steps.</text>
-<path d="M14 55L284 55" stroke="#E1E8F4"/>
-<g><title>Copy · Like · Dislike · Share · Usage · 10:24</title><g fill="none" stroke="#64748B" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
-<path d="M6 2h7v8H6zM3 5H2v8h8v-1" transform="translate(17 62)"/>
-<path d="M5 6l3-4c1 0 2 1 1 4h4l-1 6H5zM2 6h3v6H2z" transform="translate(56 62)"/>
-<path d="M5 8l3 4c1 0 2-1 1-4h4l-1-6H5zM2 2h3v6H2z" transform="translate(95 62)"/>
-<path d="M7 9V2m-3 3 3-3 3 3M3 8H2v5h10V8h-1" transform="translate(134 62)"/>
-<path d="M3 12V8m4 4V4m4 8V2" transform="translate(173 62)"/>
+<title id="title">Follow-up Suggestions</title>
+<desc id="description">3 model-generated follow-up prompts stacked vertically below the reply action bar; click to fill the draft without auto-sending</desc>
+<g font-family="system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="640" height="300" rx="14" fill="#F5F6FC"/>
+<rect x="16" y="14" width="608" height="272" rx="12" fill="#FFFFFF" stroke="#E1E8F4"/>
+
+<rect x="32" y="28" width="6" height="6" rx="2" fill="#3A7BE0"/>
+<text x="45" y="34.5" font-size="9.5" font-weight="700" fill="#64748B">COMPLETED REPLY</text>
+<text x="32" y="54" font-size="11" font-weight="550" fill="#1E293B">The plan is ready. Verify the critical path with a minimal check before moving on.</text>
+<path d="M32 66L608 66" stroke="#E9EEF8"/>
+
+<g fill="none" stroke="#64748B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 2h7v8H6zM3 5H2v8h8v-1" transform="translate(34 73)"/>
+<path d="M5 6l3-4c1 0 2 1 1 4h4l-1 6H5zM2 6h3v6H2z" transform="translate(66 73)"/>
+<path d="M5 8l3 4c1 0 2-1 1-4h4l-1-6H5zM2 2h3v6H2z" transform="translate(98 73)"/>
+<path d="M7 9V2m-3 3 3-3 3 3M3 8H2v5h10V8h-1" transform="translate(130 73)"/>
+<path d="M3 12V8m4 4V4m4 8V2" transform="translate(162 73)"/>
 </g>
-<text x="247" y="72" font-size="8" font-weight="400" text-anchor="start" fill="#64748B">10:24</text>
-</g>
-<text x="15" y="94" font-size="10" font-weight="650" text-anchor="start" fill="#263A55">Follow-up suggestions</text>
-<text x="282" y="94" font-size="12" font-weight="400" text-anchor="end" fill="#64748B">↻  ×</text>
-<rect x="14" y="102" width="244" height="21" rx="6" fill="#EAF3FF" stroke="#3A7BE0"/>
-<text x="24" y="116" font-size="14" font-weight="700" text-anchor="start" fill="#3A7BE0">›</text>
-<text x="38" y="116" font-size="9" font-weight="550" text-anchor="start" fill="#263A55">How can I verify this?</text>
-<rect x="14" y="128" width="244" height="21" rx="6" fill="#F8FAFF" stroke="#E1E8F4"/>
-<text x="24" y="142" font-size="14" font-weight="700" text-anchor="start" fill="#3A7BE0">›</text>
-<text x="38" y="142" font-size="9" font-weight="550" text-anchor="start" fill="#263A55">Show me an example</text>
-<rect x="14" y="154" width="244" height="21" rx="6" fill="#F8FAFF" stroke="#E1E8F4"/>
-<text x="24" y="168" font-size="14" font-weight="700" text-anchor="start" fill="#3A7BE0">›</text>
-<text x="38" y="168" font-size="9" font-weight="550" text-anchor="start" fill="#263A55">What should I do next?</text>
-<rect x="14" y="190" width="270" height="68" rx="9" fill="#F8FAFF" stroke="#E1E8F4"/>
-<text x="26" y="204" font-size="8" font-weight="700" text-anchor="start" fill="#64748B">COMPOSER DRAFT</text>
-<text x="26" y="222" font-size="10" font-weight="550" text-anchor="start" fill="#263A55">How can I verify this?</text>
-<text x="26" y="242" font-size="8" font-weight="400" text-anchor="start" fill="#64748B">Click to fill · Send when ready</text>
-<rect x="252" y="225" width="21" height="21" rx="6" fill="#EAF3FF" stroke="#E1E8F4"/>
-<text x="262.5" y="239" font-size="11" font-weight="700" text-anchor="middle" fill="#9CAAC0">↑</text>
-<path d="M258 113H271Q275 113 275 119V199Q275 205 269 205H250" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-dasharray="3 3"/>
-<path d="M255 201L250 205L255 209" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<g transform="translate(326 14)">
-<rect x="0" y="0" width="300" height="272" rx="12" fill="#FFFFFF" stroke="#E1E8F4"/>
-<text x="15" y="21" font-size="9" font-weight="650" text-anchor="start" fill="#64748B">Settings</text>
-<text x="15" y="41" font-size="13" font-weight="700" text-anchor="start" fill="#182B46">Follow-up Suggestions</text>
-<path d="M15 49L285 49" stroke="#E9EEF8"/>
-<text x="15" y="67" font-size="9" font-weight="550" text-anchor="start" fill="#53647F">Generation mode</text>
-<rect x="183" y="54" width="102" height="20" rx="6" fill="#F7FAFF" stroke="#E3EBF7"/>
-<path d="M15 77L285 77" stroke="#EDF1F8"/>
-<text x="234" y="67" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">Model</text>
-<text x="15" y="95" font-size="9" font-weight="550" text-anchor="start" fill="#53647F">Suggestion count</text>
-<rect x="183" y="82" width="102" height="20" rx="6" fill="#F7FAFF" stroke="#E3EBF7"/>
-<path d="M15 105L285 105" stroke="#EDF1F8"/>
-<rect x="187" y="85" width="28" height="14" rx="4" fill="#EAF3FF" stroke="#CBDEF8"/>
-<text x="201" y="95" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">3</text>
-<text x="234" y="95" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">4</text>
-<text x="267" y="95" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">5</text>
-<text x="15" y="123" font-size="9" font-weight="550" text-anchor="start" fill="#53647F">Display scope</text>
-<rect x="183" y="110" width="102" height="20" rx="6" fill="#F7FAFF" stroke="#E3EBF7"/>
-<path d="M15 133L285 133" stroke="#EDF1F8"/>
-<text x="234" y="123" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">Latest reply</text>
-<text x="15" y="151" font-size="9" font-weight="550" text-anchor="start" fill="#53647F">On suggestion click</text>
-<rect x="183" y="138" width="102" height="20" rx="6" fill="#F7FAFF" stroke="#E3EBF7"/>
-<path d="M15 161L285 161" stroke="#EDF1F8"/>
-<text x="234" y="151" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">Replace draft</text>
-<rect x="15" y="169" width="270" height="89" rx="8" fill="#F8FAFF" stroke="#E3EBF7"/>
-<text x="25" y="183" font-size="10" font-weight="650" text-anchor="start" fill="#263E62">Suggestion preview</text>
-<rect x="25" y="189" width="152" height="22" rx="6" fill="#FFFFFF" stroke="#E2EAF6"/>
-<text x="34" y="203" font-size="8" font-weight="400" text-anchor="start" fill="#64748B">Sample assistant reply</text>
-<rect x="184" y="189" width="91" height="22" rx="6" fill="#3A7BE0" stroke="none"/>
-<text x="229.5" y="203" font-size="8" font-weight="650" text-anchor="middle" fill="#FFFFFF">Generate preview</text>
-<rect x="25" y="216" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M33 221.5L176 221.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="25" y="230" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M33 235.5L212 235.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="25" y="244" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M33 249.5L154 249.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
-</g>
+<text x="182" y="83" font-size="9" fill="#64748B">Usage 2.5M tok</text>
+<text x="264" y="83" font-size="9" fill="#94A3B8">10:24</text>
+
+<text x="32" y="106" font-size="10.5" font-weight="650" fill="#334155">Follow-up suggestions</text>
+<text x="160" y="106" font-size="9.5" fill="#3A7BE0">Added to draft</text>
+<text x="606" y="106" font-size="12" text-anchor="end" fill="#64748B">↻   ×</text>
+
+<rect x="32" y="114" width="548" height="26" rx="7" fill="#EAF3FF" stroke="#3A7BE0"/>
+<path d="M43 127.5l3 3 6-6.5" fill="none" stroke="#3A7BE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="131" font-size="10.5" font-weight="550" fill="#1E293B">Show me a minimal test case that verifies the critical path.</text>
+
+<rect x="32" y="146" width="548" height="26" rx="7" fill="#F8FAFF" stroke="#E1E8F4"/>
+<text x="45" y="163.5" font-size="14" font-weight="700" fill="#64748B">›</text>
+<text x="60" y="163" font-size="10.5" font-weight="500" fill="#263A55">Which edge cases are most likely to break with this change?</text>
+
+<rect x="32" y="178" width="548" height="26" rx="7" fill="#F8FAFF" stroke="#E1E8F4"/>
+<text x="45" y="195.5" font-size="14" font-weight="700" fill="#64748B">›</text>
+<text x="60" y="195" font-size="10.5" font-weight="500" fill="#263A55">Break the next step into an actionable checklist I can run now.</text>
+
+<rect x="32" y="218" width="576" height="56" rx="10" fill="#F8FAFF" stroke="#DCE6F5"/>
+<text x="46" y="233" font-size="8.5" font-weight="700" fill="#64748B">COMPOSER DRAFT</text>
+<text x="46" y="250" font-size="10.5" font-weight="550" fill="#1E293B">Show me a minimal test case that verifies the critical path.</text>
+<text x="46" y="265" font-size="8.5" fill="#64748B">Click to fill · Shift-click to append · Never auto-sends</text>
+<rect x="572" y="241" width="24" height="24" rx="7" fill="#EAF3FF" stroke="#CBDEF8"/>
+<text x="584" y="257" font-size="12" font-weight="700" text-anchor="middle" fill="#3A7BE0">↑</text>
+
+<path d="M580 127H594Q600 127 600 133V222Q600 228 594 228H574" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M579 224L574 228L579 232" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

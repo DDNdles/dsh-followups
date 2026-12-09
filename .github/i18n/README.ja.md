@@ -9,7 +9,7 @@
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
-  <a href="../../src/core/suggestions.ts"><img alt="Follow-ups >=3" src="https://img.shields.io/badge/followups-%E2%89%A53_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../src/core/parser.ts"><img alt="Follow-ups 3 vertical" src="https://img.shields.io/badge/followups-3_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -26,32 +26,32 @@
   <a href="README.ru.md">Русский</a>
 </p>
 <p>
-  <a href="#アーキテクチャ">01 アーキテクチャ</a> &nbsp;&nbsp;
-  <a href="#インストールと使い方">02 インストールと使い方</a> &nbsp;&nbsp;
-  <a href="#機能とインターフェース">03 機能と画面</a> &nbsp;&nbsp;
-  <a href="#エコシステム連携">04 エコシステム連携</a> &nbsp;&nbsp;
-  <a href="#リポジトリ構成">05 リポジトリ構成</a>
+  <a href="#コアアーキテクチャ">01 アーキテクチャ</a> &nbsp;&nbsp;
+  <a href="#インストールと使い方">02 インストール</a> &nbsp;&nbsp;
+  <a href="#主な機能と-ui">03 機能と UI</a> &nbsp;&nbsp;
+  <a href="#エコシステム連携">04 連携</a> &nbsp;&nbsp;
+  <a href="#リポジトリ構成">05 構成</a>
 </p>
 </div>
 
-**DeepSeek Harness (DSH)** 向けの**回答後フォローアップ質問候補プラグイン**です。アシスタントの回答が完了するたびに、ネイティブのメッセージ操作バー直下へ文脈に沿った 3〜5 件の質問候補を**縦並びリスト**で表示します。クリックすると自動送信せず入力欄の下書きにそのまま挿入され（`Shift`+クリックで末尾追記）、編集してから送信できます。モデル優先生成と 8 言語ローカルフォールバックに対応し、**設定 → 次の質問候補**へネイティブ統合されています。
+**DeepSeek Harness (DSH)** 向けの**回答後フォローアップ提案プラグイン**です。アシスタントの回答が完了するたびに、メッセージ操作バーの直下へ現在の会話モデルが生成した **3 件の質問候補を縦並びで表示**します。クリックで自動送信せず入力欄の下書きに挿入し、`Shift` クリックで追記可能。設定ページ・スラッシュコマンド・ローカルテンプレートによるフォールバック・カスタムセッションイベントを持たない、ゼロ設定設計です。
 
 <p align="center">
-  <img alt="次の質問候補の UI プレビュー" src="../../docs/preview.svg" width="100%" />
+  <img alt="dsh-followups UI プレビュー" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **設計方針とクレジット**：カスタムセッションイベントやスラッシュコマンド、追加サイドバーページを一切増やさず、すべての設定を DSH ネイティブの **設定 → 次の質問候補**（公式 `@deepseek-ai/dsh-client-ui-primitives` を再利用）へ統合しています。生成結果は最大 200 ターンのローカル LRU キャッシュへ保存され、アンインストール時にすべてのスロット登録を完全に解放します。詳細は [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) と [LICENSE](../../LICENSE) をご覧ください。
+> **設計方針と帰属**：最新の完了回答のみ表示・現在の会話モデルで 3 件直出・12 秒タイムアウト・クリックで下書き置換という固定デフォルト構成を採用し、設定画面やスラッシュコマンド、ローカルテンプレートによる穴埋めを一切持ちません。最大 200 ターンのローカル LRU キャッシュのみを保持します。詳細は [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) および [LICENSE](../../LICENSE) を参照してください。
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
-## アーキテクチャ
+## コアアーキテクチャ
 
-| レイヤー | コアモジュール | 役割 |
+| レイヤー | 主要モジュール | 役割 |
 | --- | --- | --- |
-| **生成・解析エンジン** | `src/core/prompt.ts` + `parser.ts` + `heuristic.ts` + `language.ts` | 8 言語を自動判定し、軽量プロンプト構築・出力の解析/重複除去を行い、オフラインや件数不足時もローカル規則で必ず 3〜5 件の候補を補完 |
-| **ホスト事前生成とキャッシュ** | `src/host/service.ts` + `cache.ts` + `session.ts` + `settings.ts` | `turn/end` で非同期に事前生成し、同一ターンの重複リクエストを統合。`~/.dsh/dsh-followups/cache.json` に最大 200 ターンを LRU 保存 |
-| **Typert RPC ゲートウェイ** | `src/host/rpc.ts` + `src/client/rpc.ts` | `dshFollowups` RPC（設定読み書き・取得・再生成・プレビュー・キャッシュ消去・状態取得）を提供し、更新系は owner 権限を検証 |
-| **縦並び候補バーとネイティブ設定** | `src/client/FollowUpBar.tsx` + `composer.ts` + `settings.tsx` | `conversation.chat.turnTail`（`order: 20`）へ縦並び表示をマウントし、`inputActions.setDraft` / `persistDraft` で自動送信せず下書きを入力 |
+| **プロンプトと厳格パーサー** | `src/core/prompt.ts` + `parser.ts` + `types.ts` | 会話言語に合わせた 3 件の JSON 候補を要求し、テンプレート補完なしで厳格に検証 |
+| **ホスト事前生成とキャッシュ** | `src/host/service.ts` + `cache.ts` + `session.ts` | `turn/end` 後に非同期事前生成し、推論ブロックを除外しつつ `~/.dsh/dsh-followups/cache.json` に最大 200 ターンを LRU 保存 |
+| **Typert RPC ゲートウェイ** | `src/host/rpc.ts` + `src/client/rpc.ts` | `dshFollowups/getForTurn`・`regenerate`・`call` のみを公開し、owner 権限を検証 |
+| **縦並び提案バー** | `src/client/FollowUpBar.tsx` + `composer.ts` + `turn.ts` | `conversation.chat.turnTail`（`order: 20`）に配置し、`inputActions.setDraft` / `persistDraft` で下書き入力と末尾フォーカスのみを実行 |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -59,15 +59,15 @@
 
 ### 動作要件
 
-| 依存関係 | 要件 | 説明 |
+| 依存関係 | 要件 | 備考 |
 | --- | --- | --- |
 | <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | CLI / Web / Desktop クライアント対応 |
-| Node.js | `>= 24.0.0` | ネイティブ ESM ランタイムとビルド環境 |
-| 追加ランタイム依存なし | — | オフライン `.tgz` 配布に対応、モデル未接続時はローカル生成へ自動フォールバック |
+| Node.js | `>= 24.0.0` | ESM ランタイムおよびビルド |
+| 追加実行依存ゼロ | — | オフライン `.tgz` 導入、現在の会話モデルをそのまま利用 |
 
-### インストール手順
+### インストール
 
-[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.3.tgz` を取得するか、ソースからビルドします。
+[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.4.tgz` を取得するか、ソースからビルドして導入します：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -75,43 +75,33 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-```
-
-**方法 1：CLI / Web プロファイル**
-
-```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.4.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
-**方法 2：Desktop クライアント**
-
-**設定 → プラグイン → ファイルからインストール** で `.tgz` を選択するか、アプリ終了後に同梱 CLI でインストールして再起動してください。
+Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** から `.tgz` を選択するか、終了後に内蔵 CLI でインストールして再起動してください：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.4.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
-## 機能とインターフェース
+## 主な機能と UI
 
-| 機能 / UI | 表示位置 | 特徴 |
+| 機能 / 画面 | 場所 | 詳細 |
 | --- | --- | --- |
-| **縦並び質問候補バー** | メッセージ操作バー直下 | `conversation.chat.turnTail`（`order: 20`）に縦並びで 3〜5 件を表示し、再生成（`↻`）と非表示（`×`）に対応 |
-| **クリックで下書き入力** | チャット入力欄 | 自動送信せずネイティブ下書きへ挿入して末尾にフォーカス；`Shift`+クリックで追記可能 |
-| **モデル優先 + ローカル補完** | ホスト非同期エンジン | 現在の会話モデルまたは指定モデルで生成し、タイムアウト・失敗・件数不足時は 8 言語ローカル生成で自動補完 |
-| **ネイティブ設定とプレビュー** | 設定 → 次の質問候補 | 生成方式、件数（3〜5）、表示範囲、クリック動作、言語、モデル設定、キャッシュ消去、サンプル回答プレビューを統合 |
+| **縦並び提案バー** | メッセージ操作バー直下 | 3 件の候補を縦積み表示し、再生成（`↻`）と非表示（`×`）をワンクリックで操作 |
+| **クリックで下書き挿入** | 入力欄（コンポーザー） | 自動送信せず下書きを更新して末尾へフォーカス、`Shift` クリックで追記 |
+| **会話モデル直出** | ホスト非同期事前生成 | ローカルテンプレートへのフォールバックなし。失敗時はそのまま再試行を表示 |
+| **8 言語 UI 対応** | DSH 表示言語に連動 | `zh` / `en` / `ja` / `de` / `es` / `fr` / `pt` / `ru` の UI 文言を同梱 |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
 ## エコシステム連携
 
-[`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)・[`dsh-share`](https://github.com/DDNdles/dsh-share)・[`dsh-usage`](https://github.com/DDNdles/dsh-usage)・[`dsh-turn-rail`](https://github.com/DDNdles/dsh-turn-rail) とシームレスに共存します。
-
-- **操作バーと競合しない配置**：コピー・評価・共有・使用量表示などの標準アクションを妨げず直下に表示します。
-- **クリーンなセッションログ**：カスタムイベントを一切追記せず、エクスポートやコンパクション復元を損ないません。
+[`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)・[`dsh-share`](https://github.com/DDNdles/dsh-share)・[`dsh-usage`](https://github.com/DDNdles/dsh-usage)・[`dsh-turn-rail`](https://github.com/DDNdles/dsh-turn-rail) と干渉せず動作し、セッションログへカスタムイベントを一切書き込みません。
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 
@@ -119,14 +109,13 @@ node scripts/verify-profile.mjs --profile desktop
 
 ```text
 dsh-followups/
-├── src/
-│   ├── core/                     # 8 言語判定、プロンプト生成、解析・重複除去、ローカル生成
-│   ├── host/                     # Cordis ホスト、turn/end 事前生成、200 ターン LRU キャッシュ、Typert RPC
-│   └── client/                   # 縦並び候補バー、下書き入力・フォーカス制御、ネイティブ設定 UI
-├── locale/                       # 8 言語 UI 辞書とプラグインメタデータ
-├── docs/                         # プラグイン詳細ドキュメントとプレビュー SVG
-├── scripts/                      # build / verify / verify-profile
-└── tests/                        # コア・ホスト RPC・クライアント UI テストスイート
+├── src/core/       # プロンプト生成と厳格 JSON パーサー（types / prompt / parser）
+├── src/host/       # Cordis エントリ、turn/end 事前生成、200 ターン LRU キャッシュ、Typert RPC
+├── src/client/     # 縦並び提案バー、下書き挿入、8 言語ローダー
+├── locale/         # 8 言語辞書・プラグインメタデータ
+├── docs/           # プラグイン詳細ドキュメントとプレビュー SVG
+├── scripts/        # build / verify / verify-profile
+└── tests/          # コア・ホスト・クライアントの 3 テストスイート
 ```
 
 <details>
@@ -134,13 +123,8 @@ dsh-followups/
 
 | エンドポイント | 権限 | 用途 |
 | --- | --- | --- |
-| `dshFollowups/settings` | 読取 | 現在の設定を取得 |
-| `dshFollowups/updateSettings` | Owner | 設定を更新し、必要に応じてキャッシュをリセット |
-| `dshFollowups/getForTurn` | 読取 | 完了ターンの 3〜5 件の候補を取得 |
-| `dshFollowups/regenerate` | Owner | キャッシュを使わず候補を再生成 |
-| `dshFollowups/preview` | 読取 | 設定画面のサンプル回答からプレビュー候補を生成 |
-| `dshFollowups/clearCache` | Owner | ローカルの候補キャッシュを全消去 |
-| `dshFollowups/status` | 読取 | 有効状態・設定・キャッシュ件数・実行中件数を取得 |
-| `dshFollowups/call` | 対象別 | 統一 RPC ゲートウェイディスパッチャ |
+| `dshFollowups/getForTurn` | Owner | 完了ターンの 3 件の提案を取得 |
+| `dshFollowups/regenerate` | Owner | キャッシュを無視して前回候補を避けつつ再生成 |
+| `dshFollowups/call` | Owner | クライアント用 RPC ディスパッチャー |
 
 </details>

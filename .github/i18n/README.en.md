@@ -9,7 +9,7 @@
   <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
   <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
-  <a href="../../src/core/suggestions.ts"><img alt="Follow-ups >=3" src="https://img.shields.io/badge/followups-%E2%89%A53_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../src/core/parser.ts"><img alt="Follow-ups 3 vertical" src="https://img.shields.io/badge/followups-3_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -26,36 +26,36 @@
   <a href="README.ru.md">Русский</a>
 </p>
 <p>
-  <a href="#architecture">01 Architecture</a> &nbsp;&nbsp;
-  <a href="#install--usage">02 Install &amp; Usage</a> &nbsp;&nbsp;
-  <a href="#capabilities--ui">03 Capabilities &amp; UI</a> &nbsp;&nbsp;
-  <a href="#ecosystem-integration">04 Integration</a> &nbsp;&nbsp;
-  <a href="#repository-layout">05 Repository</a>
+  <a href="#core-architecture">01 Architecture</a> &nbsp;&nbsp;
+  <a href="#installation--usage">02 Installation</a> &nbsp;&nbsp;
+  <a href="#features--ui">03 Features</a> &nbsp;&nbsp;
+  <a href="#ecosystem-integration">04 Ecosystem</a> &nbsp;&nbsp;
+  <a href="#repository-structure">05 Structure</a>
 </p>
 </div>
 
-**Contextual follow-up suggestions rendered vertically below completed replies for DeepSeek Harness (DSH).** After every completed assistant turn, `dsh-followups` displays 3–5 contextual next prompts stacked vertically right beneath the native message action bar—clicking any prompt inserts it directly into the composer draft **without auto-sending**, so you can edit or `Shift`-click to append before submitting. Powered by model-first generation with 8-language local fallback and integrated natively into **Settings → Follow-up Suggestions** with zero slash commands and zero custom session events.
+A **post-reply follow-up suggestion plugin** for **DeepSeek Harness (DSH)**. After every completed assistant reply, `dsh-followups` renders **3 contextual follow-up prompts stacked vertically** directly below the native message action bar—click any item to fill the composer draft **without auto-sending**, edit freely or `Shift`-click to append, and send on your own terms. Works out of the box with fixed defaults: zero Settings page, zero slash commands, zero local template fallback, and zero custom session events.
 
 <p align="center">
-  <img alt="Follow-up Suggestions UI preview" src="../../docs/preview.svg" width="100%" />
+  <img alt="dsh-followups UI preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Design scope & attribution**: Zero custom session event types, zero extra sidebar pages, and zero slash commands—all controls live inside DSH's native **Settings → Follow-up Suggestions** built with official `@deepseek-ai/dsh-client-ui-primitives`. Suggestions are stored in a bounded 200-turn local LRU disk cache, and unloading releases every slot and listener cleanly. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
+> **Design Boundaries & Attribution**: Built for zero configuration overhead and minimal intrusion—fixed sensible defaults (latest reply only, active session model generating 3 prompts, 12s timeout, click replaces draft, `Shift`-click appends), no Settings page, sidebar panel, or slash commands, no canned fallback padding, and a bounded local LRU disk cache (up to 200 turns) that uninstalls cleanly. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
-## Architecture
+## Core Architecture
 
-| Layer | Core Components | Responsibility |
+| Layer | Key Modules | Responsibility |
 | --- | --- | --- |
-| **Suggestion & Parser Engine** | `src/core/prompt.ts` + `parser.ts` + `heuristic.ts` + `language.ts` | Detects 8 conversation languages, builds compact context prompts, parses/sanitizes/deduplicates model output, and falls back or pads locally to guarantee 3–5 unique suggestions |
-| **Host Prewarm & Disk Cache** | `src/host/service.ts` + `cache.ts` + `session.ts` + `settings.ts` | Prewarms asynchronously on `turn/end`, deduplicates in-flight requests per turn, strips private reasoning blocks, and persists up to 200 LRU turns under `~/.dsh/dsh-followups/cache.json` with zero custom session events |
-| **Typert RPC Gateway** | `src/host/rpc.ts` + `src/client/rpc.ts` | Exposes the `dshFollowups` RPC namespace (`settings`, `updateSettings`, `getForTurn`, `regenerate`, `preview`, `clearCache`, `status`, `call`) with owner authorization checks on write operations |
-| **Vertical Bar & Native Settings** | `src/client/FollowUpBar.tsx` + `composer.ts` + `settings.tsx` | Mounts in `conversation.chat.turnTail` (`order: 20`) as a vertical list right below the native action row, inserts drafts via `inputActions.setDraft` / `persistDraft` without submitting, and renders Settings using official UI primitives |
+| **Prompt & Strict Parser** | `src/core/prompt.ts` + `parser.ts` + `types.ts` | Builds a compact context prompt asking the active model for 3 unique JSON follow-ups in the conversation's language; validates output strictly with zero template fallback |
+| **Host Prewarm & Cache** | `src/host/service.ts` + `cache.ts` + `session.ts` | Prewarms asynchronously on `turn/end` using the active session model (or default model), strips reasoning blocks, deduplicates in-flight calls, and persists a 200-turn LRU cache at `~/.dsh/dsh-followups/cache.json` |
+| **Typert RPC Gateway** | `src/host/rpc.ts` + `src/client/rpc.ts` | Exposes only `dshFollowups/getForTurn`, `dshFollowups/regenerate`, and `call` with owner interaction checks |
+| **Vertical Suggestion Bar** | `src/client/FollowUpBar.tsx` + `composer.ts` + `turn.ts` | Mounts in `conversation.chat.turnTail` (`order: 20`) right below the action row, inserts drafts via native `inputActions.setDraft` / `persistDraft`, and focuses the caret at the end without submitting |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
-## Install & Usage
+## Installation & Usage
 
 ### Requirements
 
@@ -63,11 +63,11 @@
 | --- | --- | --- |
 | <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Compatible with CLI, Web, and Desktop clients |
 | Node.js | `>= 24.0.0` | Native ESM runtime and build toolchain |
-| Zero extra runtime dependencies | — | Self-contained offline `.tgz` package with automatic local fallback when offline |
+| Zero extra runtime deps | — | Self-contained offline `.tgz` reusing your active session model |
 
-### Installation
+### Install the Plugin
 
-Download `dsh-followups-0.1.3.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases) or build from source:
+Download `dsh-followups-0.1.4.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases), or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -80,73 +80,67 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.4.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 **Option 2: Desktop client**
 
-Choose the `.tgz` in **Settings → Plugins → Install from file**, or install via the bundled CLI after closing Desktop:
+Install the `.tgz` from **Settings → Plugins → Install from file**, or run the bundled CLI while Desktop is closed and restart:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.3.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.4.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
-Active immediately after restarting DSH:
-1. Once the assistant finishes a reply, 3–5 contextual follow-up suggestions appear stacked vertically right below the message action bar—click any item to insert it into the composer draft (`Shift`-click to append) and send when ready.
-2. Open **Settings → Follow-up Suggestions** to configure generation mode (`Model` / `Local` / `Off`), suggestion count (`3–5`), display scope (`Latest reply` / `All replies`), click behavior, language, custom model overrides, cache controls, and the live preview sandbox.
+After restarting, it works immediately with zero setup:
+- Wait for any completed assistant reply to see 3 vertical follow-up suggestions directly beneath the message action bar.
+- Click a suggestion to replace the composer draft (`Shift`-click to append) without auto-sending; click `↻` to regenerate avoiding prior suggestions, or `×` to dismiss the current turn.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
-## Capabilities & UI
+## Features & UI
 
-| Capability / Surface | Location | Details |
+| Surface / Capability | Location | Details |
 | --- | --- | --- |
-| **Vertical Follow-up List** | Directly below message actions | Mounted via `conversation.chat.turnTail` (`order: 20`); each suggestion renders on its own full-width row with one-click regenerate (`↻`) and dismiss (`×`) buttons |
-| **Click-to-Draft (No Auto-Send)** | Conversation composer | Writes directly through DSH's `inputActions.setDraft` and `persistDraft` and moves focus to the end of the editor without calling `submit`; supports replace/append defaults and `Shift`-click append |
-| **Model-First + Local Fallback** | Host background prewarm | Reuses the active conversation model (or custom provider/model + guidance); automatically falls back or pads with local contextual prompts on timeout, error, or short outputs so `≥ 3` unique prompts always appear |
-| **8-Language Support** | Auto-detect / App language | Supports `zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, and `ru` across both UI locales and local heuristic generation |
-| **Native Settings & Sandbox** | Settings → Follow-up Suggestions | Built with `@deepseek-ai/dsh-client-ui-primitives`; includes an interactive preview sandbox where you can paste a sample reply and test vertical suggestions and draft insertion |
-| **Zero-Event Local Cache** | `~/.dsh/dsh-followups/` | Zero custom session events; caches up to 200 recent turns in an LRU disk store for instant history revisit, with cache count and one-click clear in Settings |
+| **Vertical Follow-Up Bar** | Below message action row | Mounts in `conversation.chat.turnTail` (`order: 20`) with 3 full-width vertical rows plus one-click regenerate (`↻`) and dismiss (`×`) |
+| **Click to Draft, Never Auto-Send** | Conversation composer | Writes via native `inputActions.setDraft` & `persistDraft` and moves focus to the end; `Shift`-click appends |
+| **Active-Model Direct Generation** | Host async prewarm | Reuses the active conversation model in the conversation's own language; no local fallback templates or padding—failures surface cleanly with retry |
+| **8 UI Locales** | Follows DSH UI language | Ships UI strings and plugin metadata for `zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, and `ru` |
+| **Zero-Intrusion Cache** | `~/.dsh/dsh-followups/cache.json` | Writes zero custom session events; bounded 200-turn LRU disk cache makes revisiting conversations instant |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
 ## Ecosystem Integration
 
-`dsh-followups` integrates cleanly alongside DSH's native conversation UI and companion plugins (such as [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch), [`dsh-share`](https://github.com/DDNdles/dsh-share), [`dsh-usage`](https://github.com/DDNdles/dsh-usage), and [`dsh-turn-rail`](https://github.com/DDNdles/dsh-turn-rail)):
+`dsh-followups` coexists seamlessly with native DSH message actions and community plugins such as [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch), [`dsh-share`](https://github.com/DDNdles/dsh-share), [`dsh-usage`](https://github.com/DDNdles/dsh-usage), and [`dsh-turn-rail`](https://github.com/DDNdles/dsh-turn-rail):
 
-- **Non-intrusive action-bar placement**: Uses DSH's `conversation.chat.turnTail` ordering so native copy, thumbs up/down, share, token usage, timestamps, and interactive action cards stay untouched in place.
-- **Clean session logs**: Triggers only on completed `turn/end` events and never appends custom session event types, keeping `dsh-share` exports, compaction recovery, and cross-client session logs 100% standard.
+- **Conflict-free turn-tail ordering**: Native copy, thumbs up/down, share, token usage, timestamp, and tool cards remain untouched.
+- **Clean session logs**: Triggers only on completed `turn/end` events and never appends custom session event types, keeping export/import and sync clean.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 
-## Repository Layout
+## Repository Structure
 
 ```text
 dsh-followups/
 ├── src/
-│   ├── core/                     # Language detector, prompt builder, model parser/deduper, 8-language local heuristics
-│   ├── host/                     # Cordis host entry, turn/end async prewarm, 200-turn LRU disk cache, Typert RPC
-│   └── client/                   # Vertical follow-up bar, composer draft insertion & focus, 8-locale loader, native Settings
-├── locale/                       # 8 DSH interface locales & plugin metadata (zh / en / ja / de / es / fr / pt / ru)
-├── docs/                         # DSH plugin detail docs & vector previews (DETAIL.zh.md / DETAIL.md / preview*.svg)
+│   ├── core/                     # Compact prompt builder & strict JSON parser (types / prompt / parser)
+│   ├── host/                     # Cordis entry, turn/end async prewarm, 200-turn LRU cache & Typert RPC
+│   └── client/                   # Vertical suggestion bar, native draft insertion & 8-locale loader
+├── locale/                       # 8 DSH UI locale dictionaries & plugin metadata (zh / en / ja / de / es / fr / pt / ru)
+├── docs/                         # DSH Plugins Manager detail docs & vector previews (DETAIL*.md / preview*.svg)
 ├── scripts/                      # build / verify / verify-profile
-└── tests/                        # 3 test suites (core engine + host service & real Typert gateway + vertical UI & locales)
+└── tests/                        # 3 test suites (core parser + host service & real Typert gateway + client vertical UI)
 ```
 
 <details>
-<summary>Show dshFollowups Typert RPC endpoints</summary>
+<summary>Inspect dshFollowups Typert RPC endpoints</summary>
 
 | Endpoint | Access | Purpose |
 | --- | --- | --- |
-| `dshFollowups/settings` | Read | Returns current persisted plugin settings |
-| `dshFollowups/updateSettings` | Owner | Updates settings (enabled, mode, count 3–5, scope, click behavior, language, model overrides) and resets cache when generation inputs change |
-| `dshFollowups/getForTurn` | Read | Returns 3–5 suggestions for a completed turn from cache or an in-flight prewarm |
-| `dshFollowups/regenerate` | Owner | Bypasses cache and regenerates suggestions at higher temperature while avoiding prior wording |
-| `dshFollowups/preview` | Read | Generates sandbox suggestions for a sample reply in Settings without writing to disk cache |
-| `dshFollowups/clearCache` | Owner | Clears all cached turn suggestions from disk and returns the cleared entry count |
-| `dshFollowups/status` | Read | Returns active status, settings snapshot, cache count/limit, and in-flight job count |
-| `dshFollowups/call` | Per target | Unified RPC gateway dispatcher for the endpoints above |
+| `dshFollowups/getForTurn` | Owner | Fetch 3 suggestions for a completed turn (cached or shared with in-flight prewarm) |
+| `dshFollowups/regenerate` | Owner | Bypass cache and regenerate at higher temperature while avoiding prior suggestions |
+| `dshFollowups/call` | Owner | Unified RPC dispatcher used by the client gateway |
 
 </details>

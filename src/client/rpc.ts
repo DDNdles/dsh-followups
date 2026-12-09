@@ -1,14 +1,9 @@
-import type { FollowUpSettings } from '../core/types.js';
-import type { FollowUpsResult, FollowUpsService, PreviewRequest, TurnRequest } from '../host/service.js';
+import type { FollowUpTurnRecord } from '../core/types.js';
+import type { TurnRequest } from '../host/service.js';
 
 interface Endpoints {
-  settings: [Record<string, never>, FollowUpSettings];
-  updateSettings: [Partial<FollowUpSettings>, FollowUpSettings];
-  getForTurn: [TurnRequest, FollowUpsResult];
-  regenerate: [TurnRequest, FollowUpsResult];
-  preview: [PreviewRequest, FollowUpsResult];
-  clearCache: [Record<string, never>, { cleared: number }];
-  status: [Record<string, never>, ReturnType<FollowUpsService['status']>];
+  getForTurn: [TurnRequest, FollowUpTurnRecord];
+  regenerate: [TurnRequest, FollowUpTurnRecord];
 }
 
 type Endpoint = keyof Endpoints;
@@ -42,21 +37,13 @@ export function unwrapRemote<T>(result: unknown): T {
   return result as T;
 }
 
-function remoteNamespace(ctx: RpcContext): RemoteNamespace | undefined {
-  try {
-    return (ctx.get?.('remote') ?? ctx.remote)?.dshFollowups;
-  } catch {
-    return ctx.remote?.dshFollowups;
-  }
-}
-
 export async function rpc<K extends Endpoint>(
   ctx: RpcContext,
   endpoint: K,
   payload: Endpoints[K][0],
   signal?: AbortSignal,
 ): Promise<Endpoints[K][1]> {
-  const namespace = remoteNamespace(ctx);
+  const namespace = (ctx.get?.('remote') ?? ctx.remote)?.dshFollowups;
   const method = namespace?.[endpoint];
   const response = typeof method === 'function'
     ? await method.call(namespace, payload, signal)
