@@ -57,7 +57,7 @@ Um **plugin de sugestões pós-resposta** para **DeepSeek Harness (DSH)**. Após
 
 ## Instalação e uso
 
-Baixe `dsh-followups-0.1.5.tgz` em [Releases](https://github.com/DDNdles/dsh-followups/releases) ou compile do código-fonte:
+Baixe `dsh-followups-0.1.6.tgz` em [Releases](https://github.com/DDNdles/dsh-followups/releases) ou compile do código-fonte:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +65,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Cliente Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -80,7 +80,7 @@ node scripts/verify-profile.mjs --profile desktop
 
 ## Recursos e interface
 
-- **Lista vertical abaixo das ações**: 3 linhas com regeneração (`↻`) e ocultação (`×`).
+- **Lista vertical abaixo das ações**: 3 linhas limpas sem borda em texto cinza discreto logo abaixo das ações.
 - **Clique para rascunho sem enviar**: Foca o cursor no final; `Shift`+clique acrescenta ao rascunho existente.
 - **Geração direta pelo modelo**: Sem preenchimento com modelos genéricos; falhas exibem opção direta de tentar novamente.
 - **8 idiomas de interface**: `zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, `ru`.

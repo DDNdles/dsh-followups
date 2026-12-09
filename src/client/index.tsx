@@ -10,7 +10,6 @@ import zh from '../../locale/zh.json' with { type: 'json' };
 import { FollowUpBar } from './FollowUpBar.js';
 import { flattenDictionary, type LocaleRuntime } from './locale.js';
 import type { RpcContext } from './rpc.js';
-import { FollowUpsStore } from './store.js';
 import { FOLLOWUPS_CSS } from './styles.js';
 
 const NS = 'dsh-followups';
@@ -38,7 +37,6 @@ export function apply(ctx: ClientContext) {
     Object.entries({ zh, en, ja, de, es, fr, pt, ru }).map(([language, dictionary]) => [language, flattenDictionary(dictionary)]),
   )));
   const t = ctx.locale.bind(NS);
-  const store = new FollowUpsStore();
 
   ctx.effect(() => {
     const style = document.createElement('style');
@@ -53,6 +51,6 @@ export function apply(ctx: ClientContext) {
     id: NS,
     order: 20,
     locale: NS,
-    inject: (sessionId) => ({ sessionId, ctx, t, store }),
+    inject: (sessionId) => ({ sessionId, ctx, t }),
   }, FollowUpBar)));
 }

@@ -67,7 +67,7 @@
 
 ### インストール
 
-[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.5.tgz` を取得するか、ソースからビルドして導入します：
+[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.6.tgz` を取得するか、ソースからビルドして導入します：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -75,14 +75,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** から `.tgz` を選択するか、終了後に内蔵 CLI でインストールして再起動してください：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -92,7 +92,7 @@ node scripts/verify-profile.mjs --profile desktop
 
 | 機能 / 画面 | 場所 | 詳細 |
 | --- | --- | --- |
-| **縦並び提案バー** | メッセージ操作バー直下 | 3 件の候補を縦積み表示し、再生成（`↻`）と非表示（`×`）をワンクリックで操作 |
+| **縦並び提案バー** | メッセージ操作バー直下 | 余計なヘッダーなしで 3 件の候補を枠なしグレー文字で縦積み表示 |
 | **クリックで下書き挿入** | 入力欄（コンポーザー） | 自動送信せず下書きを更新して末尾へフォーカス、`Shift` クリックで追記 |
 | **会話モデル直出** | ホスト非同期事前生成 | ローカルテンプレートへのフォールバックなし。失敗時はそのまま再試行を表示 |
 | **8 言語 UI 対応** | DSH 表示言語に連動 | `zh` / `en` / `ja` / `de` / `es` / `fr` / `pt` / `ru` の UI 文言を同梱 |

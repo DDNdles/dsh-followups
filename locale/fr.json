@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.md"
   },
   "bar": {
-    "title": "Suggestions de relance",
     "ariaLabel": "Suggestions de relance pour cette réponse",
-    "refresh": "Générer de nouvelles suggestions",
-    "dismiss": "Masquer les suggestions pour cette réponse",
-    "loading": "Génération des suggestions…",
-    "insertedHint": "Ajoutée au brouillon",
-    "error": "Impossible de charger les suggestions. Essayez de les régénérer."
+    "loading": "Génération des suggestions…"
   }
 }

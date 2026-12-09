@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.zh.md"
   },
   "bar": {
-    "title": "后续建议",
     "ariaLabel": "这条回复的后续建议",
-    "refresh": "重新生成建议",
-    "dismiss": "隐藏这条回复的建议",
-    "loading": "正在生成后续建议…",
-    "insertedHint": "已填入输入框",
-    "error": "未能加载建议，请重新生成。"
+    "loading": "正在生成后续建议…"
   }
 }

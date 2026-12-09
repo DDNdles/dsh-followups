@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.md"
   },
   "bar": {
-    "title": "Sugestões para continuar",
     "ariaLabel": "Sugestões para continuar a partir desta resposta",
-    "refresh": "Gerar novas sugestões",
-    "dismiss": "Ocultar as sugestões desta resposta",
-    "loading": "Gerando sugestões…",
-    "insertedHint": "Adicionada ao rascunho",
-    "error": "Não foi possível carregar as sugestões. Tente gerar novamente."
+    "loading": "Gerando sugestões…"
   }
 }

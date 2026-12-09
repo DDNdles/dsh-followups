@@ -67,7 +67,7 @@ A **post-reply follow-up suggestion plugin** for **DeepSeek Harness (DSH)**. Aft
 
 ### Install the Plugin
 
-Download `dsh-followups-0.1.5.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases), or build from source:
+Download `dsh-followups-0.1.6.tgz` from [Releases](https://github.com/DDNdles/dsh-followups/releases), or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,13 +89,13 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run the bundled CLI while Desktop is closed and restart:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 After restarting, it works immediately with zero setup:
 - Wait for any completed assistant reply to see 3 vertical follow-up suggestions directly beneath the message action bar.
-- Click a suggestion to replace the composer draft (`Shift`-click to append) without auto-sending; click `↻` to regenerate avoiding prior suggestions, or `×` to dismiss the current turn.
+- Click a suggestion to replace the composer draft (`Shift`-click to append) without auto-sending.
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />
 
@@ -103,7 +103,7 @@ After restarting, it works immediately with zero setup:
 
 | Surface / Capability | Location | Details |
 | --- | --- | --- |
-| **Vertical Follow-Up Bar** | Below message action row | Mounts in `conversation.chat.turnTail` (`order: 20`) with 3 full-width vertical rows plus one-click regenerate (`↻`) and dismiss (`×`) |
+| **Vertical Follow-Up Bar** | Below message action row | Mounts in `conversation.chat.turnTail` (`order: 20`) with 3 clean, borderless muted-gray rows directly below the action bar |
 | **Click to Draft, Never Auto-Send** | Conversation composer | Writes via native `inputActions.setDraft` & `persistDraft` and moves focus to the end; `Shift`-click appends |
 | **Active-Model Direct Generation** | Host async prewarm | Reuses the active conversation model in the conversation's own language; no local fallback templates or padding—failures surface cleanly with retry |
 | **8 UI Locales** | Follows DSH UI language | Ships UI strings and plugin metadata for `zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, and `ru` |

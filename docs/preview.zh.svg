@@ -20,29 +20,25 @@
 <text x="182" y="83" font-size="9" fill="#64748B">用量 2.5M tok</text>
 <text x="260" y="83" font-size="9" fill="#94A3B8">10:24</text>
 
-<text x="32" y="106" font-size="9.5" font-weight="600" fill="#64748B">后续建议</text>
-<text x="80" y="106" font-size="9" fill="#3A7BE0">已填入输入框</text>
-<text x="606" y="106" font-size="11.5" text-anchor="end" fill="#64748B">↻   ×</text>
-
-<rect x="32" y="114" width="548" height="24" rx="6" fill="#F1F5FB"/>
-<path d="M42 126l2.5 2.5 5.5-5.5" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="57" y="129.5" font-size="10" font-weight="500" fill="#1E293B">给我一个能验证关键路径的最小测试用例。</text>
+<rect x="32" y="100" width="548" height="24" rx="6" fill="#F1F5FB"/>
+<path d="M42 112l2.5 2.5 5.5-5.5" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="115.5" font-size="10" font-weight="500" fill="#475569">给我一个能验证关键路径的最小测试用例。</text>
 
 <g fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M41.5 147.5v5a1.5 1.5 0 0 0 1.5 1.5h6.5M47 151.5l2.5 2.5-2.5 2.5"/>
-<path d="M41.5 174.5v5a1.5 1.5 0 0 0 1.5 1.5h6.5M47 178.5l2.5 2.5-2.5 2.5"/>
+<path d="M41.5 133.5v5a1.5 1.5 0 0 0 1.5 1.5h6.5M47 137.5l2.5 2.5-2.5 2.5"/>
+<path d="M41.5 160.5v5a1.5 1.5 0 0 0 1.5 1.5h6.5M47 164.5l2.5 2.5-2.5 2.5"/>
 </g>
-<text x="57" y="156.5" font-size="10" font-weight="450" fill="#334155">这项改动最容易触发哪些边界问题？</text>
-<text x="57" y="183.5" font-size="10" font-weight="450" fill="#334155">把下一步拆成可以直接开始执行的操作清单。</text>
+<text x="57" y="142.5" font-size="10" font-weight="450" fill="#64748B">这项改动最容易触发哪些边界问题？</text>
+<text x="57" y="169.5" font-size="10" font-weight="450" fill="#64748B">把下一步拆成可以直接开始执行的操作清单。</text>
 
-<rect x="32" y="218" width="576" height="56" rx="10" fill="#F8FAFF" stroke="#DCE6F5"/>
-<text x="46" y="233" font-size="8.5" font-weight="700" fill="#64748B">输入框草稿</text>
-<text x="46" y="250" font-size="10.5" font-weight="550" fill="#1E293B">给我一个能验证关键路径的最小测试用例。</text>
-<text x="46" y="265" font-size="8.5" fill="#64748B">点击填入 · 按住 Shift 追加 · 不自动发送</text>
-<rect x="572" y="241" width="24" height="24" rx="7" fill="#EAF3FF" stroke="#CBDEF8"/>
-<text x="584" y="257" font-size="12" font-weight="700" text-anchor="middle" fill="#3A7BE0">↑</text>
+<rect x="32" y="206" width="576" height="58" rx="10" fill="#F8FAFF" stroke="#DCE6F5"/>
+<text x="46" y="222" font-size="8.5" font-weight="700" fill="#64748B">输入框草稿</text>
+<text x="46" y="239" font-size="10.5" font-weight="550" fill="#1E293B">给我一个能验证关键路径的最小测试用例。</text>
+<text x="46" y="254" font-size="8.5" fill="#64748B">点击填入 · 按住 Shift 追加 · 不自动发送</text>
+<rect x="572" y="230" width="24" height="24" rx="7" fill="#EAF3FF" stroke="#CBDEF8"/>
+<text x="584" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#3A7BE0">↑</text>
 
-<path d="M580 127H594Q600 127 600 133V222Q600 228 594 228H574" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-dasharray="3 3"/>
-<path d="M579 224L574 228L579 232" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580 112H594Q600 112 600 118V214Q600 220 594 220H574" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M579 216L574 220L579 224" fill="none" stroke="#3A7BE0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

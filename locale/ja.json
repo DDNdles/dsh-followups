@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.md"
   },
   "bar": {
-    "title": "次の質問候補",
     "ariaLabel": "この回答への次の質問候補",
-    "refresh": "候補を再生成",
-    "dismiss": "この回答の候補を非表示",
-    "loading": "質問候補を生成中…",
-    "insertedHint": "入力欄に追加しました",
-    "error": "候補を読み込めませんでした。再生成してください。"
+    "loading": "質問候補を生成中…"
   }
 }

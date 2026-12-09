@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.md"
   },
   "bar": {
-    "title": "Follow-up suggestions",
     "ariaLabel": "Follow-up suggestions for this reply",
-    "refresh": "Regenerate follow-ups",
-    "dismiss": "Hide follow-ups for this reply",
-    "loading": "Generating follow-up suggestions…",
-    "insertedHint": "Added to draft",
-    "error": "Couldn’t load suggestions. Try refreshing."
+    "loading": "Generating follow-up suggestions…"
   }
 }

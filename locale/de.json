@@ -5,12 +5,7 @@
     "detail": "docs/DETAIL.md"
   },
   "bar": {
-    "title": "Anschlussfragen",
     "ariaLabel": "Vorgeschlagene Anschlussfragen zu dieser Antwort",
-    "refresh": "Anschlussfragen neu erstellen",
-    "dismiss": "Anschlussfragen für diese Antwort ausblenden",
-    "loading": "Anschlussfragen werden erstellt …",
-    "insertedHint": "In den Entwurf übernommen",
-    "error": "Die Vorschläge konnten nicht geladen werden. Versuche, sie neu zu erstellen."
+    "loading": "Anschlussfragen werden erstellt …"
   }
 }

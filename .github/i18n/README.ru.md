@@ -57,7 +57,7 @@
 
 ## Установка и использование
 
-Скачайте `dsh-followups-0.1.5.tgz` из [Releases](https://github.com/DDNdles/dsh-followups/releases) или соберите из исходников:
+Скачайте `dsh-followups-0.1.6.tgz` из [Releases](https://github.com/DDNdles/dsh-followups/releases) или соберите из исходников:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +65,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Клиент Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -80,7 +80,7 @@ node scripts/verify-profile.mjs --profile desktop
 
 ## Возможности
 
-- **Вертикальный список под панелью действий**: 3 строки с кнопками обновления (`↻`) и скрытия (`×`).
+- **Вертикальный список под панелью действий**: 3 аккуратные строки без рамок в приглушённом сером цвете сразу под действиями.
 - **Вставка в черновик без отправки**: Курсор переходит в конец поля; `Shift`+клик добавляет к текущему черновику.
 - **Прямая генерация моделью**: Без шаблонов-заглушек; при ошибке сразу предлагается повторить попытку.
 - **8 языков интерфейса**: `zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, `ru`.

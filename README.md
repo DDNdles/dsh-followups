@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-followups/releases) 下载最新 `dsh-followups-0.1.5.tgz`，或从源码自行构建打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-followups/releases) 下载最新 `dsh-followups-0.1.6.tgz`，或从源码自行构建打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,13 +89,13 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 安装重启后即刻自动生效，无需任何额外配置：
 - 在任意对话中等待助手完成回复，原生消息操作栏正下方会自动以竖排方式出现 3 条后续追问建议。
-- 单击任意建议即可填入底部输入框草稿（按住 `Shift` 点击可追加到现有草稿），由你确认后再发送；点击右上角 `↻` 可重新生成并避开旧建议，点击 `×` 可隐藏当前回合。
+- 单击任意建议即可填入底部输入框草稿（按住 `Shift` 点击可追加到现有草稿），由你确认后再发送。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -103,9 +103,9 @@ node scripts/verify-profile.mjs --profile desktop
 
 | 界面 / 能力 | 位置 | 特性说明 |
 | --- | --- | --- |
-| **竖排后续建议栏** | 原生消息操作栏正下方 | 通过 `conversation.chat.turnTail`（`order: 20`）原生落位，3 条建议独立成行竖排展示，支持一键重新生成（`↻`）与隐藏当前回合（`×`） |
+| **竖排后续建议栏** | 原生消息操作栏正下方 | 通过 `conversation.chat.turnTail`（`order: 20`）原生落位，直接以无边框、低干扰灰色竖排列表呈现 3 条建议，无多余标题栏 |
 | **点击填入，不自动发送** | 对话底部输入框 | 通过 DSH 原生 `inputActions.setDraft` 与 `persistDraft` 写入草稿并自动聚焦至光标末尾，绝不调用提交接口；按住 `Shift` 点击可追加到现有草稿 |
-| **当前会话模型直出** | 宿主异步预热引擎 | 默认复用当前会话模型异步预热，自动跟随对话原语言；不做模板回退或凑数，若模型请求失败则直接提示并可一键重试 |
+| **当前会话模型直出** | 宿主异步预热引擎 | 默认复用当前会话模型异步预热，自动跟随对话原语言；不做模板回退或凑数，请求失败时静默不占位 |
 | **8 门界面语言** | 自动跟随 DSH 界面语言 | 内置简体中文、English、日本語、Deutsch、Español、Français、Português、Русский 界面文案与插件元数据 |
 | **零侵入本地缓存** | `~/.dsh/dsh-followups/cache.json` | 不写入任何自定义会话事件；最近 200 个已完成回合按 LRU 策略落盘缓存，切回历史对话秒级展示 |
 

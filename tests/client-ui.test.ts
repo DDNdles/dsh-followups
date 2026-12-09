@@ -6,15 +6,11 @@ import { applySuggestionToComposer, focusComposer } from '../src/client/composer
 import { FollowUpBar, SuggestionChips } from '../src/client/FollowUpBar.js';
 import { flattenDictionary } from '../src/client/locale.js';
 import { rpc, type RpcContext } from '../src/client/rpc.js';
-import { FollowUpsStore } from '../src/client/store.js';
 import { FOLLOWUPS_CSS } from '../src/client/styles.js';
 import { completedTurn, userTextForTurn, visibleReply, type ChatSnapshot } from '../src/client/turn.js';
 
 vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
-  Button: ({ icon, ...props }: { icon?: React.ReactNode }) => createElement('button', props, icon),
   IconCheckOutlineRegular: () => createElement('svg'),
-  IconCloseOutlineRegular: () => createElement('svg'),
-  IconRefreshOutlineRegular: () => createElement('svg'),
 }));
 
 const text = 'How can I test the configuration?';
@@ -82,7 +78,9 @@ describe('follow-up bar', () => {
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-bar\s*\{[^}]*\bmargin-top:\s*-6px;/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chips\s*\{[^}]*\bflex-direction:\s*column;/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chip\s*\{[^}]*\bborder:\s*0;/u);
+    expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chip\s*\{[^}]*\bcolor:\s*var\(--dsw-alias-label-secondary\);/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chip\s*\{[^}]*\bfont-size:\s*12px;/u);
+    expect(FOLLOWUPS_CSS).not.toContain('.dfu-bar-heading');
     expect(FOLLOWUPS_CSS).not.toContain('.dfu-settings');
 
     const chat = snapshot();
@@ -106,16 +104,14 @@ describe('follow-up bar', () => {
     expect(loading.match(/class="dfu-chip dfu-skeleton"/g)).toHaveLength(3);
   });
 
-  test('renders the bar and hides or restores it via store dismiss and reload', () => {
+  test('renders the bar without heading controls and skips incomplete turns', () => {
     const ctx = { connection: { rpc: { call: vi.fn() } } };
-    const store = new FollowUpsStore();
     const chat = snapshot();
-    const props = { sessionId: 'a', turn: 1, seq: 8, ctx, t: (key: string) => key, store, useChat: <T>(select: (s: ChatSnapshot) => T) => select(chat) };
-    expect(renderToStaticMarkup(createElement(FollowUpBar, props))).toContain('class="dfu-bar"');
-    store.dismiss('a', 1, 9);
-    expect(renderToStaticMarkup(createElement(FollowUpBar, props))).toBe('');
-    store.reloadTurn('a', 1);
-    expect(renderToStaticMarkup(createElement(FollowUpBar, props))).toContain('class="dfu-bar"');
+    const props = { sessionId: 'a', turn: 1, seq: 8, ctx, t: (key: string) => key, useChat: <T>(select: (s: ChatSnapshot) => T) => select(chat) };
+    const markup = renderToStaticMarkup(createElement(FollowUpBar, props));
+    expect(markup).toContain('class="dfu-bar"');
+    expect(markup).not.toContain('dfu-bar-heading');
+    expect(renderToStaticMarkup(createElement(FollowUpBar, { ...props, seq: 9 }))).toBe('');
   });
 });
 

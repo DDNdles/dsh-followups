@@ -1,6 +1,6 @@
 {
   "name": "dsh-followups",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "Contextual follow-up suggestions rendered below completed replies with one-click draft insertion for DeepSeek Harness",
   "icon": "./icon.svg",
