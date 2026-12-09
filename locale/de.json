@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Anschlussfragen",
+    "description": "Zeigt nach jeder abgeschlossenen Antwort 3–5 kontextbezogene Anschlussfragen vertikal unter der Aktionsleiste an; ein Klick füllt den Eingabeentwurf ohne automatisches Senden, mit Modellgenerierung, lokalem 8-Sprachen-Fallback und nativen Einstellungen",
+    "detail": "docs/DETAIL.md"
+  },
   "bar": {
     "title": "Anschlussfragen",
     "ariaLabel": "Vorgeschlagene Anschlussfragen zu dieser Antwort",
@@ -7,10 +12,6 @@
     "loading": "Anschlussfragen werden erstellt …",
     "insertedHint": "In den Entwurf übernommen",
     "error": "Die Vorschläge konnten nicht geladen werden. Versuche, sie neu zu erstellen."
-  },
-  "command": {
-    "label": "Anschlussfragen",
-    "description": "Status anzeigen, Anschlussfragen neu erstellen oder Einstellungen ändern"
   },
   "settings": {
     "nav": "Anschlussfragen",

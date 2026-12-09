@@ -3,7 +3,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
 import type { FollowUpSettings } from '../src/core/types.js';
-import { matchesCommandLabel, refreshedTurn } from '../src/client/command.js';
 import { applySuggestionToComposer, focusComposer } from '../src/client/composer.js';
 import { FollowUpBar, SuggestionChips } from '../src/client/FollowUpBar.js';
 import { flattenDictionary } from '../src/client/locale.js';
@@ -89,9 +88,11 @@ function snapshot(latest = 1, reason = 'completed', answer = 'Validate config.js
 const suggestions = Array.from({ length: 5 }, (_, index) => ({ id: String(index), text: `Follow-up question ${index + 1}?` }));
 
 describe('follow-up bar', () => {
-  test('targets the native action row order and uses only completed replies with text', () => {
+  test('targets the native action row order, stacks suggestions vertically, and uses only completed replies with text', () => {
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-bar\s*\{[^}]*\border:\s*20;/u);
     expect(FOLLOWUPS_CSS).toMatch(/\.dfu-bar\s*\{[^}]*\bmargin-top:\s*-6px;/u);
+    expect(FOLLOWUPS_CSS).toMatch(/\.dfu-chips\s*\{[^}]*\bflex-direction:\s*column;/u);
+    expect(FOLLOWUPS_CSS).toMatch(/\.dfu-preview-chips\s*\{[^}]*\bflex-direction:\s*column;/u);
     const chat = snapshot();
     expect(visibleReply(completedTurn(chat, settings, 1), 8)).toEqual({ seq: 9, assistantText: 'Validate config.json before loading it.' });
     expect(userTextForTurn(chat, 1)).toBe('How do I load config.json?');
@@ -109,7 +110,7 @@ describe('follow-up bar', () => {
     expect(visibleReply(completedTurn(chat, { ...settings, displayScope: 'all-turns' }, 1), 8)).toBeDefined();
   });
 
-  test('renders actionable buttons for 3, 4, and 5 suggestions and three loading skeletons', () => {
+  test('renders actionable buttons for 3, 4, and 5 suggestions and matching vertical loading skeletons', () => {
     const props = { loadingLabel: 'Generating…', suggestions, canInsert: true, onInsert: vi.fn() };
     for (const count of [3, 4, 5]) {
       const markup = renderToStaticMarkup(createElement(SuggestionChips, { ...props, busy: false, count }));
@@ -118,8 +119,7 @@ describe('follow-up bar', () => {
     }
     const loading = renderToStaticMarkup(createElement(SuggestionChips, { ...props, busy: true, count: 5 }));
     expect(loading).toContain('aria-busy="true"');
-    expect(loading.match(/class="dfu-chip dfu-skeleton"/g)).toHaveLength(3);
-    expect(loading.match(/class="dfu-chip dfu-skeleton-space"/g)).toHaveLength(2);
+    expect(loading.match(/class="dfu-chip dfu-skeleton"/g)).toHaveLength(5);
   });
 
   test('renders the scoped bar and removes it after a dismissal', async () => {
@@ -151,20 +151,11 @@ describe('client plumbing', () => {
         expect(entries[key].match(/\{\w+\}/g)?.sort()).toEqual(baseline[key].match(/\{\w+\}/g)?.sort());
       }
     }
-    expect(dictionary('zh')['command.label']).toBe('后续建议');
+    expect(dictionary('zh')['meta.title']).toBe('后续建议');
+    expect(dictionary('zh')['meta.detail']).toBe('docs/DETAIL.zh.md');
+    expect(dictionary('en')['meta.detail']).toBe('docs/DETAIL.md');
     expect(dictionary('zh')['settings.nav']).toBe('后续建议');
-  });
-
-  test('matches localized palette queries and recognizes only successful followups refresh results', () => {
-    expect(matchesCommandLabel('后续建议', '后建')).toBe(true);
-    expect(matchesCommandLabel('Follow-up Suggestions', '  FUS  ')).toBe(true);
-    expect(matchesCommandLabel('Follow-up Suggestions', '')).toBe(false);
-    expect(matchesCommandLabel('Follow-up Suggestions', 'status')).toBe(false);
-    const result = { kind: 'success', text: 'Refreshed 3 follow-up suggestions for turn 12.' };
-    expect(refreshedTurn('followups', result)).toBe(12);
-    expect(refreshedTurn('other', result)).toBeUndefined();
-    expect(refreshedTurn('followups', { ...result, kind: 'error' })).toBeUndefined();
-    expect(refreshedTurn('followups', { kind: 'success', text: 'Follow-ups enabled.' })).toBeUndefined();
+    expect(baseline['command.label']).toBeUndefined();
   });
 
   test('shares loaded settings and refreshes only the requested session turn', async () => {

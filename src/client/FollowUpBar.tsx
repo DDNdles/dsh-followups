@@ -42,7 +42,7 @@ export function SuggestionChips({ busy, count, loadingLabel, suggestions, canIns
   return (
     <div className="dfu-chips" aria-busy={busy} aria-label={busy ? loadingLabel : undefined}>
       {busy ? Array.from({ length: count }, (_, index) => (
-        <span key={index} className={index < MIN_SUGGESTIONS ? 'dfu-chip dfu-skeleton' : 'dfu-chip dfu-skeleton-space'} aria-hidden="true" />
+        <span key={index} className="dfu-chip dfu-skeleton" aria-hidden="true" />
       )) : displaySuggestions(suggestions, count).map(({ id, text }) => (
         <button type="button" key={id} className="dfu-chip" disabled={!canInsert} onClick={(event) => onInsert(text, id, event.shiftKey)}>
           {inserted === id ? <IconCheckOutlineRegular size={14} aria-hidden /> : <IconChevronRightOutlineRegular size={14} aria-hidden />}

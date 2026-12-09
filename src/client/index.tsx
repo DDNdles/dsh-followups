@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { IconChevronRightOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives';
 import de from '../../locale/de.json' with { type: 'json' };
 import en from '../../locale/en.json' with { type: 'json' };
 import es from '../../locale/es.json' with { type: 'json' };
@@ -8,7 +9,6 @@ import pt from '../../locale/pt.json' with { type: 'json' };
 import ru from '../../locale/ru.json' with { type: 'json' };
 import zh from '../../locale/zh.json' with { type: 'json' };
 import { FollowUpBar } from './FollowUpBar.js';
-import { COMMAND_NAME, FollowUpsIcon, refreshedTurn, registerCommandFace, type CommandScope } from './command.js';
 import { flattenDictionary, type LocaleRuntime } from './locale.js';
 import type { RpcContext } from './rpc.js';
 import { FollowUpsSettingsSection } from './settings.js';
@@ -17,6 +17,10 @@ import { FOLLOWUPS_CSS } from './styles.js';
 
 const NS = 'dsh-followups';
 type Dispose = () => void;
+
+function FollowUpsIcon({ size = 16 }: { size?: number }) {
+  return <IconChevronRightOutlineRegular size={size} aria-hidden />;
+}
 
 interface ClientContext extends RpcContext {
   locale: LocaleRuntime;
@@ -32,8 +36,6 @@ interface ClientContext extends RpcContext {
     }, component: ComponentType<Props>): Dispose;
   };
   effect(register: () => Dispose): void;
-  inject?(ids: string[], apply: (scope: CommandScope) => void): void;
-  on?(event: 'command/executed', handler: (sessionId: string, name: string, result?: { kind: string; text?: string }) => void): void;
 }
 
 export const inject = ['connection', 'locale', 'slots'];
@@ -64,15 +66,4 @@ export function apply(ctx: ClientContext) {
     name: 'conversation.chat.turnTail', id: NS, order: 20, locale: NS,
     inject: (sessionId) => ({ sessionId, ctx, t, store }),
   }, FollowUpBar)));
-
-  registerCommandFace(ctx, t);
-  ctx.on?.('command/executed', (sessionId, name, result) => {
-    if (name !== COMMAND_NAME || result?.kind !== 'success') return;
-    const turn = refreshedTurn(name, result);
-    if (turn !== undefined && sessionId) store.reloadTurn(sessionId, turn);
-    else {
-      void store.loadSettings(true).catch(() => undefined);
-      store.cacheChanged();
-    }
-  });
 }

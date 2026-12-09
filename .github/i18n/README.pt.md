@@ -6,10 +6,10 @@
 </picture>
 <p>
   <a href="../../LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
-  <a href="../../package.json"><img alt="Node ≥24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
+  <a href="../../package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
   <a href="../../package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
-  <a href="../../package.json"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
-  <a href="../../docs/DETAIL.md"><img alt="Suggestions ≥3" src="https://img.shields.io/badge/suggestions-%E2%89%A53-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="../../src/host/service.ts"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="../../src/core/suggestions.ts"><img alt="Follow-ups >=3" src="https://img.shields.io/badge/followups-%E2%89%A53_vertical-3A7BE0?style=flat-square&labelColor=24292F" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src="../assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
@@ -27,32 +27,31 @@
 </p>
 <p>
   <a href="#arquitetura">01 Arquitetura</a> &nbsp;&nbsp;
-  <a href="#instalação-e-uso">02 Instalação e uso</a> &nbsp;&nbsp;
-  <a href="#recursos-e-interface">03 Recursos e interface</a> &nbsp;&nbsp;
-  <a href="#integração">04 Integração</a> &nbsp;&nbsp;
-  <a href="#estrutura-do-repositório">05 Estrutura do repositório</a>
+  <a href="#instalação-e-uso">02 Instalação</a> &nbsp;&nbsp;
+  <a href="#recursos-e-interface">03 Recursos</a> &nbsp;&nbsp;
+  <a href="#integração-no-ecossistema">04 Integração</a> &nbsp;&nbsp;
+  <a href="#estrutura-do-repositório">05 Repositório</a>
 </p>
 </div>
 
-**dsh-followups** inclui de 3 a 5 sugestões para continuar uma conversa no DeepSeek Harness. Elas aparecem logo abaixo das ações da resposta concluída. Clique para preencher o rascunho e envie quando quiser. Segure Shift ao clicar para adicionar o texto ao final.
+**Sugestões contextuais empilhadas verticalmente abaixo das respostas concluídas para DeepSeek Harness (DSH).** Após cada resposta concluída do assistente, `dsh-followups` exibe de 3 a 5 sugestões contextuais em lista vertical logo abaixo da barra nativa de ações; ao clicar, o texto é inserido no rascunho **sem envio automático** (`Shift`+clique para anexar ao final). Combina geração por modelo com fallback local em 8 idiomas e integração nativa em **Configurações → Sugestões para continuar**, sem comandos de barra e sem eventos personalizados de sessão.
 
 <p align="center">
-  <img alt="Sugestões, rascunho e configurações nativas" src="../../docs/preview.svg" width="100%" />
+  <img alt="Prévia das sugestões para continuar" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Escopo**. As sugestões precisam de um turno concluído com resposta do assistente. O cache fica separado no disco, e o plugin não grava eventos de sessão personalizados. A prévia usa um rascunho próprio.
-
-[Ver detalhes do plugin](../../docs/DETAIL.md)
+> **Escopo e atribuições**: Zero eventos personalizados de sessão, zero abas extras na barra lateral e zero comandos de barra — todos os ajustes ficam em **Configurações → Sugestões para continuar** usando `@deepseek-ai/dsh-client-ui-primitives`. Cache local LRU limitado a 200 turnos. Veja [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) e [LICENSE](../../LICENSE).
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
 ## Arquitetura
 
-| Camada | Componentes | Função |
+| Camada | Componentes principais | Responsabilidade |
 | --- | --- | --- |
-| **Motor de geração** | `src/core/` | Prepara instruções a partir do contexto, interpreta a saída do modelo, remove duplicatas e preenche lacunas com sugestões locais. |
-| **Host e cache** | `src/host/` | Gera sugestões em segundo plano, lida com tempos limite e armazena em disco até 200 turnos por ordem de uso recente. |
-| **Cliente e configurações** | `src/client/` | Mostra as sugestões no espaço nativo de fim de turno e integra o rascunho e a página de configurações. |
+| **Motor de geração e parser** | `src/core/prompt.ts` + `parser.ts` + `heuristic.ts` + `language.ts` | Detecta 8 idiomas, monta prompts compactos, deduplica saídas do modelo e garante 3–5 sugestões únicas com fallback local |
+| **Pré-aquecimento e cache** | `src/host/service.ts` + `cache.ts` + `session.ts` + `settings.ts` | Pré-aquece de forma assíncrona em `turn/end`, deduplica chamadas concorrentes e persiste até 200 turnos LRU em `~/.dsh/dsh-followups/cache.json` |
+| **Gateway RPC Typert** | `src/host/rpc.ts` + `src/client/rpc.ts` | Expõe o namespace `dshFollowups` com verificação de permissão de proprietário nas gravações |
+| **Lista vertical e configurações** | `src/client/FollowUpBar.tsx` + `composer.ts` + `settings.tsx` | Monta a lista vertical em `conversation.chat.turnTail` (`order: 20`) e preenche o rascunho via `inputActions.setDraft` / `persistDraft` sem enviar |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -60,37 +59,37 @@
 
 ### Requisitos
 
-| Dependência | Versão | Observações |
+| Dependência | Requisito | Observações |
 | --- | --- | --- |
-| <img alt="DSH" src="../assets/logo-dsh.png" width="16" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Perfis Web, Desktop e CLI |
-| Node.js | `>= 24.0.0` | Ambiente ESM e ferramentas de compilação |
+| <img alt="DSH" src="../assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.1 < 0.3.0` | Compatível com CLI, Web e Desktop |
+| Node.js | `>= 24.0.0` | Runtime ESM nativo e ferramentas de build |
+| Sem dependências extras | — | Pacote `.tgz` autônomo com fallback local automático offline |
 
-### Instalar o plugin
+### Instalação
 
-Crie o pacote a partir do código-fonte e instale-o no perfil Web ou Desktop.
+Baixe `dsh-followups-0.1.3.tgz` em [Releases](https://github.com/DDNdles/dsh-followups/releases) ou compile a partir do código-fonte:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
 cd dsh-followups
-npm ci
-npm run verify
-mkdir -p "$HOME/.dsh/plugin-cache"
-npm pack --pack-destination "$HOME/.dsh/plugin-cache"
+npm install
+node scripts/verify.mjs
+npm pack --pack-destination ~/.dsh/plugin-cache
 ```
 
-**Opção 1 · CLI / Perfil Web**
+**Opção 1: Perfil CLI / Web**
 
 ```bash
-dsh plugin --profile web add "$HOME/.dsh/plugin-cache/dsh-followups-0.1.2.tgz"
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.3.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
-**Opção 2 · Cliente Desktop**
+**Opção 2: Cliente Desktop**
 
-Escolha o `.tgz` em **Configurações → Plugins → Instalar a partir de um arquivo**. Você também pode fechar o Desktop, instalar pela CLI integrada e reiniciar.
+Escolha o `.tgz` em **Configurações → Plugins → Instalar de arquivo** ou use a CLI embutida após fechar o Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.2.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.3.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -98,19 +97,21 @@ node scripts/verify-profile.mjs --profile desktop
 
 ## Recursos e interface
 
-| Recurso | Local | Detalhes |
+| Recurso / Superfície | Localização | Detalhes |
 | --- | --- | --- |
-| Sugestões | Abaixo das ações da resposta (p1) | Aparecem na última resposta concluída por padrão, ou em todas. É possível gerar novamente ou ocultar. |
-| Preenchimento do rascunho | Campo de entrada da conversa | Substitui ou acrescenta texto de acordo com a configuração. Shift + clique acrescenta ao final. Você decide quando enviar. |
-| Modelo e regras locais | Configurações → Sugestões para continuar | Usa o modelo da sessão por padrão. As regras locais lidam com erros, tempos limite e sugestões insuficientes em oito idiomas. |
-| Prévia | Configurações → Sugestões para continuar | Cole uma resposta de exemplo e gere as sugestões. Clique em uma para preencher o rascunho de teste. |
+| **Lista vertical de sugestões** | Abaixo da barra de ações | Montada em `conversation.chat.turnTail` (`order: 20`), cada item em linha própria com regenerar (`↻`) e ocultar (`×`) |
+| **Clique para preencher rascunho** | Campo de entrada | Escreve via `inputActions.setDraft` / `persistDraft` e foca o final sem enviar; `Shift`+clique adiciona ao rascunho |
+| **Modelo + fallback local** | Motor em segundo plano | Usa o modelo ativo ou personalizado e completa localmente em 8 idiomas em caso de erro ou timeout |
+| **Configurações nativas e prévia** | Configurações → Sugestões para continuar | Modo, quantidade (3–5), escopo, ação ao clicar, idioma, modelo personalizado, cache e sandbox de prévia |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
-## Integração
+## Integração no ecossistema
 
-- **Seleção de modelo**. O modo local funciona sem chamar um modelo. No modo de modelo, use o modelo da sessão ou configure um provedor e modelo dedicados.
-- **Interface nativa**. A barra usa o espaço nativo do DSH e as configurações reutilizam os componentes oficiais. Copiar, avaliar, compartilhar e consultar o uso continuam disponíveis.
+Opera perfeitamente junto a [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch), [`dsh-share`](https://github.com/DDNdles/dsh-share), [`dsh-usage`](https://github.com/DDNdles/dsh-usage) e [`dsh-turn-rail`](https://github.com/DDNdles/dsh-turn-rail):
+
+- **Posicionamento sem conflitos**: Mantém intactos os botões nativos de copiar, avaliar, compartilhar e uso.
+- **Logs de sessão limpos**: Não grava eventos personalizados, preservando exportação, importação e compactação.
 
 <img alt="05" src="../assets/route-05.svg" width="100%" />
 
@@ -119,28 +120,27 @@ node scripts/verify-profile.mjs --profile desktop
 ```text
 dsh-followups/
 ├── src/
-│   ├── core/  # Instruções, análise e geração local
-│   ├── host/  # Host Cordis, modelo, cache, comandos e RPC
-│   └── client/  # Barra, campo de entrada e configurações
-├── locale/  # Oito idiomas de interface
-├── docs/  # Detalhes e diagramas
-├── scripts/  # Compilação e verificação
-└── tests/  # Testes do motor, host e cliente
+│   ├── core/                     # Detecção de 8 idiomas, prompts, parser/deduplicação e heurística local
+│   ├── host/                     # Host Cordis, pré-aquecimento em turn/end, cache LRU de 200 turnos e RPC Typert
+│   └── client/                   # Barra vertical, inserção de rascunho e configurações nativas
+├── locale/                       # 8 idiomas da interface e metadados do plugin
+├── docs/                         # Documentação de detalhes e prévias SVG
+├── scripts/                      # build / verify / verify-profile
+└── tests/                        # Suítes de testes do núcleo, host/RPC e interface
 ```
 
 <details>
-<summary>Referência de comandos e RPC</summary>
+<summary>Mostrar endpoints Typert RPC de dshFollowups</summary>
 
-| Comando / método | Função |
-| --- | --- |
-| `/followups status` | Exibe as configurações e a situação do cache. |
-| `/followups refresh` | Gera novas sugestões para a última resposta concluída. |
-| `/followups on`, `/followups off`, `/followups mode <llm / heuristic / off>` | Ativa ou desativa as sugestões ou escolhe o modo de geração. |
-| `/followups count <3–5>`, `/followups scope <latest-only / all-turns>` | Define a quantidade e onde exibir. |
-| `/followups clear` | Limpa o cache de sugestões. |
-| `dshFollowups/settings`, `dshFollowups/updateSettings` | Lê ou atualiza as configurações. |
-| `dshFollowups/getForTurn`, `dshFollowups/regenerate` | Lê ou gera novamente sugestões para um turno. |
-| `dshFollowups/preview`, `dshFollowups/clearCache`, `dshFollowups/status` | Gera uma prévia, limpa o cache ou consulta o estado atual. |
-| `dshFollowups/call` | Aciona um método pelo gateway RPC. |
+| Endpoint | Acesso | Finalidade |
+| --- | --- | --- |
+| `dshFollowups/settings` | Leitura | Retorna as configurações atuais |
+| `dshFollowups/updateSettings` | Owner | Atualiza configurações e limpa o cache quando necessário |
+| `dshFollowups/getForTurn` | Leitura | Retorna 3–5 sugestões para um turno concluído |
+| `dshFollowups/regenerate` | Owner | Regenera sugestões ignorando o cache |
+| `dshFollowups/preview` | Leitura | Gera prévia para uma resposta de exemplo sem gravar em cache |
+| `dshFollowups/clearCache` | Owner | Remove todas as sugestões armazenadas em cache |
+| `dshFollowups/status` | Leitura | Retorna status ativo, configurações, uso do cache e tarefas em execução |
+| `dshFollowups/call` | Conforme alvo | Despachante unificado do gateway RPC |
 
 </details>

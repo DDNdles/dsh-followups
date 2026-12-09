@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Sugerencias para continuar",
+    "description": "Muestra de 3 a 5 sugerencias contextuales apiladas verticalmente debajo de la barra de acciones al completar cada respuesta; haz clic para rellenar el borrador sin enviar automáticamente, con generación por modelo, respaldo local en 8 idiomas y ajustes nativos",
+    "detail": "docs/DETAIL.md"
+  },
   "bar": {
     "title": "Sugerencias para continuar",
     "ariaLabel": "Sugerencias para continuar después de esta respuesta",
@@ -7,10 +12,6 @@
     "loading": "Generando sugerencias…",
     "insertedHint": "Añadida al borrador",
     "error": "No se pudieron cargar las sugerencias. Intenta generarlas de nuevo."
-  },
-  "command": {
-    "label": "Sugerencias para continuar",
-    "description": "Consulta el estado, genera nuevas sugerencias o cambia su configuración"
   },
   "settings": {
     "nav": "Sugerencias para continuar",

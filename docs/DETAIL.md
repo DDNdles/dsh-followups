@@ -1,8 +1,8 @@
-![Completed reply, suggestions below the action bar, draft insertion, and native Settings preview](preview.svg)
+![Vertical follow-up suggestions below the reply action bar, click-to-draft insertion, and native Settings preview](preview.svg)
 
 ## Highlights
 
-- **Continue the conversation.** After the assistant finishes a reply, 3–5 contextual suggestions appear directly below its native action bar (p1, `MessageIconActions`).
-- **Click to fill the draft.** A click inserts the prompt into the composer for you to edit and send. Shift-click appends to the existing draft.
-- **Model generation with a local fallback.** Local rules fill missing suggestions and handle model errors or timeouts in Chinese, English, Japanese, German, Spanish, French, Portuguese, and Russian. A disk-backed LRU cache keeps up to 200 turns and writes zero custom session events.
-- **Native Settings and slash commands.** **Settings → Follow-up Suggestions** uses `@deepseek-ai/dsh-client-ui-primitives` for mode, count, display scope, click behavior, language, and an interactive preview. Run `/followups status` to inspect settings and `/followups refresh` to regenerate suggestions for the latest completed reply.
+- **Vertical follow-up list below the action bar**: After each completed assistant reply, `dsh-followups` mounts in the native `conversation.chat.turnTail` slot right below the message action bar and renders 3–5 contextual follow-up prompts stacked vertically, with one-click regenerate and dismiss controls that never interfere with native copy, feedback, share, or usage buttons.
+- **One-click draft insertion without auto-sending**: Clicking any suggestion fills the composer via DSH's native draft actions and moves focus to the end without submitting—so you can edit before sending. Switch between replace and append in Settings, or `Shift`-click to append to an existing draft on the fly.
+- **Model-first generation with 8-language local fallback**: Prewarms asynchronously on `turn/end` using the active conversation model (or your custom provider/model); if the model is off, times out, fails, or returns fewer than 3 unique prompts, a local contextual generator falls back or pads to at least 3 suggestions across 8 languages (`zh`, `en`, `ja`, `de`, `es`, `fr`, `pt`, `ru`).
+- **Native Settings & zero custom session events**: Integrated directly into DeepSeek Harness **Settings → Follow-up Suggestions** using official `@deepseek-ai/dsh-client-ui-primitives` components for mode, count (3–5), scope, click behavior, language, model overrides, cache controls, and a live preview sandbox—with zero custom session event types and a bounded 200-turn local LRU cache.

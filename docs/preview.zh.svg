@@ -63,17 +63,17 @@
 <path d="M15 161L285 161" stroke="#EDF1F8"/>
 <text x="234" y="151" font-size="9" font-weight="650" text-anchor="middle" fill="#2D4D78">替换草稿</text>
 <rect x="15" y="169" width="270" height="89" rx="8" fill="#F8FAFF" stroke="#E3EBF7"/>
-<text x="25" y="184" font-size="10" font-weight="650" text-anchor="start" fill="#263E62">建议预览</text>
-<rect x="25" y="191" width="152" height="25" rx="6" fill="#FFFFFF" stroke="#E2EAF6"/>
-<text x="34" y="207" font-size="8" font-weight="400" text-anchor="start" fill="#64748B">助手回复示例</text>
-<rect x="184" y="191" width="91" height="25" rx="6" fill="#3A7BE0" stroke="none"/>
-<text x="229.5" y="207" font-size="8" font-weight="650" text-anchor="middle" fill="#FFFFFF">生成预览</text>
-<rect x="25" y="227" width="77" height="18" rx="6" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M33 236L78 236" stroke="#9DB7DE"/>
-<rect x="109" y="227" width="77" height="18" rx="6" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M117 236L162 236" stroke="#9DB7DE"/>
-<rect x="193" y="227" width="77" height="18" rx="6" fill="#EDF4FF" stroke="#DCE8FA"/>
-<path d="M201 236L246 236" stroke="#9DB7DE"/>
+<text x="25" y="183" font-size="10" font-weight="650" text-anchor="start" fill="#263E62">建议预览</text>
+<rect x="25" y="189" width="152" height="22" rx="6" fill="#FFFFFF" stroke="#E2EAF6"/>
+<text x="34" y="203" font-size="8" font-weight="400" text-anchor="start" fill="#64748B">助手回复示例</text>
+<rect x="184" y="189" width="91" height="22" rx="6" fill="#3A7BE0" stroke="none"/>
+<text x="229.5" y="203" font-size="8" font-weight="650" text-anchor="middle" fill="#FFFFFF">生成预览</text>
+<rect x="25" y="216" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
+<path d="M33 221.5L176 221.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="25" y="230" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
+<path d="M33 235.5L212 235.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="25" y="244" width="250" height="11" rx="4" fill="#EDF4FF" stroke="#DCE8FA"/>
+<path d="M33 249.5L154 249.5" stroke="#9DB7DE" stroke-width="1.5" stroke-linecap="round"/>
 </g>
 </g>
 </svg>

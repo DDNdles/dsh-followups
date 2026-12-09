@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Follow-up Suggestions",
+    "description": "Show 3–5 contextual follow-up prompts stacked vertically below the message action bar after each completed reply; click to insert into the composer draft without auto-sending, with model generation, 8-language local fallback, and native Settings",
+    "detail": "docs/DETAIL.md"
+  },
   "bar": {
     "title": "Follow-up suggestions",
     "ariaLabel": "Follow-up suggestions for this reply",
@@ -7,10 +12,6 @@
     "loading": "Generating follow-up suggestions…",
     "insertedHint": "Added to draft",
     "error": "Couldn’t load suggestions. Try refreshing."
-  },
-  "command": {
-    "label": "Follow-up Suggestions",
-    "description": "View status, regenerate suggestions, or change follow-up settings"
   },
   "settings": {
     "nav": "Follow-up Suggestions",

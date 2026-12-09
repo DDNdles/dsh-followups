@@ -11,7 +11,6 @@ import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol';
 import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry';
 import type { FollowUpTurnRecord } from '../src/core/types.js';
 import { FollowUpCache, MAX_CACHE_ENTRIES, type TurnKey } from '../src/host/cache.js';
-import { registerFollowUpsCommand } from '../src/host/command.js';
 import * as plugin from '../src/host/index.js';
 import type { FollowUpsRpcService } from '../src/host/rpc.js';
 import { FollowUpsService, type TurnRequest } from '../src/host/service.js';
@@ -394,39 +393,6 @@ describe('DSH entry points', () => {
       await expect(invoke('call', { endpoint: 'status', payload: {} })).resolves.toMatchObject({ cacheEntries: 0 });
     } finally {
       await fiber.dispose();
-    }
-  });
-
-  test('registers /followups and handles status, refresh, mode, count, scope, toggles, and clear', async () => {
-    const { ctx, session } = liveSession();
-    const service = createService();
-    expect(typeof registerFollowUpsCommand(ctx, service)).toBe('function');
-    const register = vi.fn((_definition: unknown) => () => undefined);
-    ctx.provide('commands', { register });
-    const dispose = registerFollowUpsCommand(ctx, service);
-    const definition = register.mock.calls[0][0] as {
-      name: string;
-      handler(input: { rawInput?: string; agent?: { session: Session } }): Promise<{ kind: string; text: string }>;
-    };
-    const unsubscribe = ctx.on('session/event', (observed, event) => service.onSessionEvent(observed, event));
-    const run = (rawInput: string) => definition.handler({ rawInput, agent: { session } });
-    try {
-      expect(definition.name).toBe('followups');
-      expect((await run('status')).text).toContain('enabled');
-      expect((await run('count 2')).kind).toBe('error');
-      expect((await run('count 5')).kind).toBe('success');
-      expect((await run('scope all-turns')).kind).toBe('success');
-      expect((await run('mode heuristic')).kind).toBe('success');
-      endTurn(session, 1);
-      await expect(run('refresh')).resolves.toEqual({ kind: 'success', text: 'Refreshed 5 follow-up suggestions for turn 1.' });
-      expect((await run('clear')).text).toContain('Cleared 1');
-      expect((await run('off')).kind).toBe('success');
-      expect((await run('status')).text).toContain('disabled');
-      expect((await run('on')).kind).toBe('success');
-      expect(service.getSettings()).toMatchObject({ count: 5, mode: 'heuristic', displayScope: 'all-turns', enabled: true });
-    } finally {
-      unsubscribe();
-      dispose();
     }
   });
 });

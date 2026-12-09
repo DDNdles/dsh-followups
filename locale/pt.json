@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Sugestões para continuar",
+    "description": "Exibe de 3 a 5 sugestões contextuais empilhadas verticalmente abaixo da barra de ações após cada resposta concluída; clique para preencher o rascunho sem envio automático, com geração por modelo, fallback local em 8 idiomas e configurações nativas",
+    "detail": "docs/DETAIL.md"
+  },
   "bar": {
     "title": "Sugestões para continuar",
     "ariaLabel": "Sugestões para continuar a partir desta resposta",
@@ -7,10 +12,6 @@
     "loading": "Gerando sugestões…",
     "insertedHint": "Adicionada ao rascunho",
     "error": "Não foi possível carregar as sugestões. Tente gerar novamente."
-  },
-  "command": {
-    "label": "Sugestões para continuar",
-    "description": "Consulte o status, gere novas sugestões ou altere as configurações"
   },
   "settings": {
     "nav": "Sugestões para continuar",

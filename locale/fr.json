@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Suggestions de relance",
+    "description": "Affiche verticalement 3 à 5 suggestions contextuelles sous la barre d’actions après chaque réponse terminée ; un clic remplit le brouillon sans envoi automatique, avec génération par modèle, secours local en 8 langues et réglages natifs",
+    "detail": "docs/DETAIL.md"
+  },
   "bar": {
     "title": "Suggestions de relance",
     "ariaLabel": "Suggestions de relance pour cette réponse",
@@ -7,10 +12,6 @@
     "loading": "Génération des suggestions…",
     "insertedHint": "Ajoutée au brouillon",
     "error": "Impossible de charger les suggestions. Essayez de les régénérer."
-  },
-  "command": {
-    "label": "Suggestions de relance",
-    "description": "Consulter l’état des suggestions, les régénérer ou modifier leurs réglages"
   },
   "settings": {
     "nav": "Suggestions de relance",
