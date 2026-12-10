@@ -57,7 +57,7 @@ Un **plugin de sugerencias posteriores a la respuesta** para **DeepSeek Harness 
 
 ## Instalación y uso
 
-Descarga `dsh-followups-0.1.6.tgz` desde [Releases](https://github.com/DDNdles/dsh-followups/releases) o compila desde el código fuente:
+Descarga `dsh-followups-0.1.7.tgz` desde [Releases](https://github.com/DDNdles/dsh-followups/releases) o compila desde el código fuente:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +65,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Cliente Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

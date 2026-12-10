@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
-import { applySuggestionToComposer, focusComposer } from '../src/client/composer.js';
+import { applySuggestionToComposer, focusComposer, hasVisibleComposer } from '../src/client/composer.js';
 import { FollowUpBar, SuggestionChips } from '../src/client/FollowUpBar.js';
 import { flattenDictionary } from '../src/client/locale.js';
 import { rpc, type RpcContext } from '../src/client/rpc.js';
@@ -56,6 +56,36 @@ describe('draft insertion', () => {
     expect(applySuggestionToComposer({ text, currentDraft: '' })).toBe(false);
     expect(() => focusComposer()).not.toThrow();
   });
+
+  test('detects visible composer vs read-only or hidden composer surfaces', () => {
+    const makeSurface = ({ readonly = false, seatDisplay = 'flex', hasInput = true, inputDisplay = 'block' } = {}) => {
+      const input = hasInput ? { display: inputDisplay } : null;
+      const seat = {
+        display: seatDisplay,
+        querySelector: (selector: string) => selector === '[data-composer-input]' ? input : null,
+        ownerDocument: {
+          defaultView: {
+            getComputedStyle: (el: { display: string }) => ({ display: el.display }),
+          },
+        },
+      };
+      const scroll = { querySelector: (selector: string) => selector === ':scope > [data-composer-seat]' ? seat : null };
+      return {
+        closest: (selector: string) => {
+          if (selector === '[data-sidebar-chat="readonly"], .dsc-readonly') return readonly ? {} : null;
+          if (selector === '[data-conversation-scroll]') return scroll;
+          return null;
+        },
+      } as unknown as Element;
+    };
+
+    expect(hasVisibleComposer(makeSurface())).toBe(true);
+    expect(hasVisibleComposer(makeSurface({ readonly: true }))).toBe(false);
+    expect(hasVisibleComposer(makeSurface({ seatDisplay: 'none' }))).toBe(false);
+    expect(hasVisibleComposer(makeSurface({ hasInput: false }))).toBe(false);
+    expect(hasVisibleComposer(makeSurface({ inputDisplay: 'none' }))).toBe(false);
+    expect(hasVisibleComposer(null)).toBe(false);
+  });
 });
 
 function snapshot(latest = 1, reason = 'completed', answer = 'Validate config.json before loading it.'): ChatSnapshot {
@@ -104,7 +134,7 @@ describe('follow-up bar', () => {
     expect(loading.match(/class="dfu-chip dfu-skeleton"/g)).toHaveLength(3);
   });
 
-  test('renders the bar without heading controls and skips incomplete turns', () => {
+  test('renders the bar without heading controls and skips incomplete or read-only subagent turns', () => {
     const ctx = { connection: { rpc: { call: vi.fn() } } };
     const chat = snapshot();
     const props = { sessionId: 'a', turn: 1, seq: 8, ctx, t: (key: string) => key, useChat: <T>(select: (s: ChatSnapshot) => T) => select(chat) };
@@ -112,6 +142,18 @@ describe('follow-up bar', () => {
     expect(markup).toContain('class="dfu-bar"');
     expect(markup).not.toContain('dfu-bar-heading');
     expect(renderToStaticMarkup(createElement(FollowUpBar, { ...props, seq: 9 }))).toBe('');
+
+    const withSession = (session: { removed?: boolean; subagent?: { address?: { mode?: string } } | null }) =>
+      renderToStaticMarkup(createElement(FollowUpBar, { ...props, useSession: (select) => select(session) }));
+    expect(withSession({ removed: false, subagent: null })).toContain('class="dfu-bar"');
+    expect(withSession({ removed: false, subagent: { address: { mode: 'continuable' } } })).toContain('class="dfu-bar"');
+    expect(withSession({ removed: false, subagent: { address: { mode: 'one-shot' } } })).toBe('');
+    expect(withSession({ removed: false, subagent: { address: { mode: 'unknown' } } })).toBe('');
+    expect(withSession({ removed: true, subagent: null })).toBe('');
+    expect(renderToStaticMarkup(createElement(FollowUpBar, {
+      ...props,
+      useProjection: (_key, select) => select({ mode: 'one-shot' }),
+    }))).toBe('');
   });
 });
 

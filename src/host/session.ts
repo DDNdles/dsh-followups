@@ -2,7 +2,11 @@ import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
 import { excerpt } from '../core/prompt.js';
 import type { FollowUpContext } from '../core/types.js';
 
-export type FollowUpsSession = Pick<Session, 'id'> & Partial<Pick<Session, 'requestHeader'>>;
+export type FollowUpsSession = Pick<Session, 'id'> & Partial<Pick<Session, 'header' | 'requestHeader'>>;
+
+export function isSubagentSession(session: FollowUpsSession): boolean {
+  return session.header?.origin === 'subagent' || (session.header?.delegationDepth ?? 0) > 0;
+}
 
 export interface CompletedTurn {
   turn: number;

@@ -3,12 +3,31 @@ export interface InputActions {
   persistDraft?(): void;
 }
 
-const COMPOSER = ':scope > [data-composer-seat] [data-composer-input][contenteditable="true"]';
+const COMPOSER_SEAT = ':scope > [data-composer-seat]';
+const COMPOSER_INPUT = '[data-composer-input]';
+const COMPOSER = `${COMPOSER_SEAT} ${COMPOSER_INPUT}[contenteditable="true"]`;
+
+function conversationScroll(rootEl?: Element | null): Element | null {
+  return rootEl?.closest('[data-conversation-scroll]')
+    ?? rootEl?.closest('[data-conversation-session]')?.querySelector('[data-conversation-scroll]')
+    ?? null;
+}
+
+export function hasVisibleComposer(rootEl?: Element | null): boolean {
+  if (!rootEl) return false;
+  if (rootEl.closest('[data-sidebar-chat="readonly"], .dsc-readonly')) return false;
+  const seat = conversationScroll(rootEl)?.querySelector<HTMLElement>(COMPOSER_SEAT);
+  if (!seat) return false;
+  const view = seat.ownerDocument?.defaultView;
+  if (view && view.getComputedStyle(seat).display === 'none') return false;
+  const input = seat.querySelector<HTMLElement>(COMPOSER_INPUT);
+  if (!input) return false;
+  if (view && view.getComputedStyle(input).display === 'none') return false;
+  return true;
+}
 
 export function focusComposer(rootEl?: Element | null): void {
-  const scroll = rootEl?.closest('[data-conversation-scroll]')
-    ?? rootEl?.closest('[data-conversation-session]')?.querySelector('[data-conversation-scroll]');
-  const editor = scroll?.querySelector<HTMLElement>(COMPOSER);
+  const editor = conversationScroll(rootEl)?.querySelector<HTMLElement>(COMPOSER);
   if (!editor) return;
 
   editor.focus();

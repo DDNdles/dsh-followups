@@ -253,6 +253,23 @@ describe('follow-up generation service', () => {
     }
   });
 
+  test('skips background prewarming for subagent sessions', async () => {
+    const ctx = new Context();
+    const sessions = new SessionStore(ctx);
+    const subagent = sessions.create(SessionId('subagent-1'), { meta: { origin: 'subagent', delegationDepth: 1 } });
+    subagent.append('request/header', { header: { config: route }, reason: 'initial' });
+    const stream = vi.fn((_request: GenerateOptions) => modelStream());
+    const service = createService({ llm: { stream }, sessions });
+    const unsubscribe = ctx.on('session/event', (observed, event) => service.onSessionEvent(observed, event));
+    try {
+      endTurn(subagent, 1);
+      await nextTick();
+      expect(stream).not.toHaveBeenCalled();
+    } finally {
+      unsubscribe();
+    }
+  });
+
   test('regenerates at higher temperature and passes previous suggestions to avoid', async () => {
     const stream = vi.fn()
       .mockImplementationOnce(() => modelStream(MODEL_SUGGESTIONS))

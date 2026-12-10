@@ -1,15 +1,24 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconCheckOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives';
 import { SUGGESTION_COUNT, type FollowUpSuggestion, type FollowUpTurnRecord } from '../core/types.js';
 import type { TurnRequest } from '../host/service.js';
-import { applySuggestionToComposer, type InputActions } from './composer.js';
+import { applySuggestionToComposer, hasVisibleComposer, type InputActions } from './composer.js';
 import type { Translator } from './locale.js';
 import { rpc, type RpcContext } from './rpc.js';
 import { completedTurn, userTextForTurn, visibleReply, type ChatSnapshot } from './turn.js';
 
+interface SessionSnapshot {
+  removed?: boolean;
+  subagent?: { address?: { mode?: string } } | null;
+}
+
 type SelectorHook<T> = <R>(select: (state: T) => R) => R;
+type ProjectionHook = <R>(key: string, select: (value: unknown) => R) => R;
 const noChat: SelectorHook<ChatSnapshot | undefined> = (select) => select(undefined);
 const noInput: SelectorHook<{ draft: string }> = (select) => select({ draft: '' });
+const noSession: SelectorHook<SessionSnapshot | undefined> = (select) => select(undefined);
+const noProjection: ProjectionHook = (_key, select) => select(undefined);
+const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 interface FollowUpBarProps {
   sessionId: string;
@@ -19,6 +28,8 @@ interface FollowUpBarProps {
   t: Translator;
   useChat?: SelectorHook<ChatSnapshot | undefined>;
   useInput?: SelectorHook<{ draft: string }>;
+  useSession?: SelectorHook<SessionSnapshot | undefined>;
+  useProjection?: ProjectionHook;
   inputActions?: InputActions;
 }
 
@@ -59,22 +70,52 @@ export function SuggestionChips({ busy, loadingLabel, suggestions, canInsert, in
   );
 }
 
-export function FollowUpBar({ sessionId, turn, seq, ctx, t, useChat = noChat, useInput = noInput, inputActions }: FollowUpBarProps) {
+export function FollowUpBar({
+  sessionId,
+  turn,
+  seq,
+  ctx,
+  t,
+  useChat = noChat,
+  useInput = noInput,
+  useSession = noSession,
+  useProjection = noProjection,
+  inputActions,
+}: FollowUpBarProps) {
   const turnNumber = typeof turn === 'number' ? turn : turn.turn;
+  const sessionAllowsInput = useSession((session) => !session
+    || (!session.removed && (!session.subagent || session.subagent.address?.mode === 'continuable')));
+  const projectionMode = useProjection('subagent', (value) => (value as { mode?: string } | null | undefined)?.mode);
+  const canHaveComposer = sessionAllowsInput && projectionMode !== 'one-shot';
   const entry = useChat((snapshot) => completedTurn(snapshot, turnNumber));
   const closing = useMemo(() => visibleReply(entry, seq), [entry, seq]);
   const userText = useChat((snapshot) => closing ? userTextForTurn(snapshot, turnNumber) : '');
   const currentDraft = useInput((state) => state.draft);
   const keySeq = closing?.seq;
   const assistantText = closing?.assistantText;
-  const request = useMemo<TurnRequest | undefined>(() => keySeq !== undefined ? {
+
+  const [composerFor, setComposerFor] = useState<{ sessionId: string; visible: boolean }>();
+  const composerVisible = typeof document === 'undefined'
+    ? true
+    : composerFor?.sessionId === sessionId ? composerFor.visible : undefined;
+
+  const request = useMemo<TurnRequest | undefined>(() => canHaveComposer && composerVisible === true && keySeq !== undefined ? {
     sessionId, turn: turnNumber, seq: keySeq, userText, assistantText,
-  } : undefined, [sessionId, turnNumber, keySeq, userText, assistantText]);
+  } : undefined, [canHaveComposer, composerVisible, sessionId, turnNumber, keySeq, userText, assistantText]);
 
   const [loaded, setLoaded] = useState<LoadedTurn>();
   const [inserted, setInserted] = useState<string>();
+  const probe = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  useBrowserLayoutEffect(() => {
+    if (!canHaveComposer || keySeq === undefined) return;
+    const el = root.current ?? probe.current;
+    if (!el) return;
+    const visible = hasVisibleComposer(el);
+    setComposerFor((prev) => (prev?.sessionId === sessionId && prev.visible === visible ? prev : { sessionId, visible }));
+  }, [canHaveComposer, keySeq, sessionId]);
 
   useEffect(() => {
     if (!request) return;
@@ -91,6 +132,8 @@ export function FollowUpBar({ sessionId, turn, seq, ctx, t, useChat = noChat, us
     clearTimeout(feedbackTimer.current);
   }, []);
 
+  if (!canHaveComposer || keySeq === undefined || composerVisible === false) return null;
+  if (composerVisible === undefined) return <span ref={probe} hidden aria-hidden="true" />;
   if (!request) return null;
 
   const current = loaded?.request === request ? loaded : undefined;

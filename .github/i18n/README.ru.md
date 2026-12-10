@@ -57,7 +57,7 @@
 
 ## Установка и использование
 
-Скачайте `dsh-followups-0.1.6.tgz` из [Releases](https://github.com/DDNdles/dsh-followups/releases) или соберите из исходников:
+Скачайте `dsh-followups-0.1.7.tgz` из [Releases](https://github.com/DDNdles/dsh-followups/releases) или соберите из исходников:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -65,14 +65,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Клиент Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 

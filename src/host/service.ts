@@ -8,6 +8,7 @@ import { FollowUpCache, turnKey, type TurnKey } from './cache.js';
 import {
   assistantReply,
   briefContext,
+  isSubagentSession,
   queryCompletedTurn,
   userPrompt,
   type CompletedTurn,
@@ -118,7 +119,7 @@ export class FollowUpsService {
   }
 
   onSessionEvent(session: FollowUpsSession, event: SessionEvent): void {
-    if (this.disposed) return;
+    if (this.disposed || isSubagentSession(session)) return;
     if (event.type === 'turn/start') {
       this.cancelSession(session.id);
       this.activeTurns.set(session.id, { turn: event.data.turn, assistantText: '' });

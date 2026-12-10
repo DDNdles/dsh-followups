@@ -67,7 +67,7 @@
 
 ### インストール
 
-[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.6.tgz` を取得するか、ソースからビルドして導入します：
+[Releases](https://github.com/DDNdles/dsh-followups/releases) から `dsh-followups-0.1.7.tgz` を取得するか、ソースからビルドして導入します：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-followups.git
@@ -75,14 +75,14 @@ cd dsh-followups
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-followups-0.1.7.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
 Desktop クライアントでは **設定 → プラグイン → ファイルからインストール** から `.tgz` を選択するか、終了後に内蔵 CLI でインストールして再起動してください：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.6.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-followups-0.1.7.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
